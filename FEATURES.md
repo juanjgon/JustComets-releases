@@ -88,6 +88,11 @@ plan drawn thick. Change the plan by hand in it:
 
 Every change by hand is checked against the same horizon, darkness and meridian rules as the plan.
 
+**Show visible horizon** marks in the graph, in orange, when a planned target is hidden behind your trees or walls. Draw
+that horizon in the window **Horizons** - a line of azimuth and altitude points on a panorama of your site - or open
+the custom horizon file you already use in N.I.N.A.: it is the same file. The **Sky chart** tab shows the sky of the
+night with that horizon over it, the planned targets where they are, and the path of the one you select.
+
 **Sessions** keep a whole night - targets, exposures, rules, the fetched positions and your changes - and open again
 without the internet. **Presets** keep the rules of a site or a setup under a name.
 
@@ -124,9 +129,11 @@ the limits by which a report is graded.
 1. **Open Directory**: the folder with the night's FITS frames, grouped into objects by their names.
 2. **Calibrate / Plate Solve / Align**: every frame is calibrated, measured (stars, FWHM, background) and plate-solved
    against Gaia. The results go to a folder beside the frames: **your frames are never changed**. A second run does
-   only what is not done yet.
+   only what is not done yet. While it works, a window shows the step of every frame in progress, the time left, the
+   results so far and the last frame done, and asks before it cancels.
 3. **The known objects** in each frame, from the MPC's orbit files (and the MPC's candidates of the night): double-click
-   your target, and its ephemeris gives the viewer its predicted place and every measurement its O-C.
+   your target, and its ephemeris gives the viewer its predicted place and every measurement its O-C. They are listed
+   brightest first, each name colored by its kind - comet, asteroid or unconfirmed candidate.
 
 ![The Objects tab: the comet found in the frame, with its magnitude, motion and place](images/astrometry-objects.jpg)
 
@@ -186,13 +193,14 @@ problem, or the way you measure a coma.
 
 A picture of a comet or an asteroid made ready to share: a band under the image with the object's name, your
 equipment, the exact observation from your MPC report and the observing geometry, marks that point at the object, and
-enlarged details. The picture you open is never changed; the result is a new JPG.
+enlarged details, and the dust tail a comet should have. The picture you open is never changed; the result is a
+new JPG or TIFF.
 
 ![Image Annotation: the settings on the left, and on the right the picture as it will be exported, with its band](images/annotation-window.png)
 
 ### Annotating a picture
 
-1. **Open image...**: a JPG, PNG or BMP picture of the object.
+1. **Open image...**: a JPG, PNG, TIFF or BMP picture of the object.
 2. **The observation**: choose your MPC report - from Astrometry and Photometry or from another program - and one of
    its observations. It gives the band its line of astrometry, the designation, the date and the observatory, which
    also name the exported file (`c2099a1-20261012-950.jpg`).
@@ -202,7 +210,7 @@ enlarged details. The picture you open is never changed; the result is a new JPG
 4. **The exposures**, a heading and any text of your own.
 5. **Your equipment**: three lines - telescope and camera; orientation, scale and binning; observer, place and
    observatory - kept as a **preset** for each setup, or taken from the report's header.
-6. **The look** of the band, the marks and the details, then **Export JPG...**.
+6. **The look** of the band, the marks and the details, then **Export JPG...** (or TIFF).
 
 ![The Astrometry tab: the MPC report and its observations, one chosen for the band](images/annotation-astrometry.png)
 
@@ -218,6 +226,24 @@ enlarged details. The picture you open is never changed; the result is a new JPG
   the band is never cut silently: the export asks first.
 
 ![The Equipment tab: the three lines of the band, kept as a preset](images/annotation-equipment.png)
+
+### The dust tail of a comet
+
+Where the dust of the comet should be, drawn over your picture from the comet's orbit after the model of Finson and
+Probstein:
+
+- **Syndynes**: the lines of dust of one grain size, released over the last days - where the tail follows one, it
+  is made of grains of that size.
+- **Synchrones**: the lines of dust of every size released on one day - a streak along one is an outburst of that
+  day.
+- **Directions**: north and east, the direction away from the Sun (where an ion tail points) and the comet's path
+  behind it, with their position angles.
+
+The picture's plate solution puts the lines in place: pictures exported by Astrometry and Photometry, by Image
+Processing and by Image Annotation keep it in the file (AVM metadata, which other astronomy programs read too), and
+a picture without it is plate-solved against Gaia stars. The manual explains the model with a diagram.
+
+![Comet 10P/Tempel 2 with its syndynes, synchrones and directions](images/annotation-dust-10p.jpg)
 
 **Sessions** keep everything of an annotation - the paths, the object, the observation, the geometry and every
 setting - and open again without the internet; the fields remember the values you used last.
@@ -267,7 +293,7 @@ templates for every project.
 | Tone and color | Stretch (midtones transfer, arcsinh, generalized hyperbolic, histogram equalization), Histogram, Curves, Color correction |
 | Detail | Noise reduction (multiscale or total variation), Deconvolution, Local contrast |
 | Masks | Star mask, Range mask, Shape mask (shapes you draw), Brush mask (painted), Morphology, Star reduction |
-| Composition and utility | Blend (ten modes), LRGB combine, Narrowband combine (SHO, HOO and other palettes), Geometry, Data transform, Channel extract and combine, Pixel math |
+| Composition and utility | Blend (ten modes), LRGB combine, Narrowband combine (SHO, HOO and other palettes), Comet portrait, Comet gas and dust, Geometry, Data transform, Channel extract and combine, Pixel math |
 | External tools | RC Astro BlurXTerminator, NoiseXTerminator and StarXTerminator, run through your own licensed copy of RC Astro's tools |
 
 Every processing node has a mask input, so that it works only where the mask is white.
@@ -280,7 +306,12 @@ Every processing node has a mask input, so that it works only where the mask is 
 by an ephemeris, or by a rate and a position angle - and **Comet integration** then gives the comet without the stars,
 the stars without the comet, and the two together. It combines the frames in turns on the stars and on the comet, each
 time with the other taken out, so it also works when the comet moves too little between the frames for rejection to
-clear the star trails.
+clear the star trails. **Comet portrait** then joins the two into one picture: the comet smoothed and stretched hard
+to show its coma and its tail, with its colors kept, the stars gently so that they keep theirs and stay small, both
+with the white of the stars, and the stars made narrower if you like. **Comet gas and dust** shows the gas and the
+dust of the comet apart: the gas glows green in the Swan bands of C2, the dust reflects sunlight, so with the color
+of sunlight through your camera - from the Gaia stars of the field - the node gives a map of the gas in green and
+the dust in orange-red, and each of them as an image of its own.
 
 ![Comet alignment: a mark on the comet in the last frame](images/imaging-comet-marks.jpg)
 
@@ -304,6 +335,8 @@ minutes on an 8-core PC. The threads, the memory and the size of the cache are y
   node, tutorials (comet astrometry to the MPC, an annotated comet image, Image Processing basics, a deep-sky picture,
   LRGB and narrowband) and a glossary. **F1** or the **?** of a window opens the entry of what is under the mouse.
 - **Languages**: English and Spanish.
+- **Object lists** color each name by its kind - comets, asteroids, unconfirmed candidates - with a legend beside
+  them.
 - **Looks**: dark, light, or the one of your system.
 
 ![The Settings window: the look and the language](images/settings-window.png)
