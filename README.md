@@ -15,13 +15,13 @@
 <div align="center">
 
 <!-- latest-version -->
-### Download JustComets 2026.11.0 (beta)
+### Download JustComets 2026.11.1 (beta)
 
-**[Download for Windows](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.0/JustComets-2026.11.0-setup-x64.exe)** - Windows 10 and 11, 64-bit, 51 MB<br>
-**[Download for Linux](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.0/JustComets-2026.11.0-x86_64.AppImage)** - 64-bit PC, AppImage, 58 MB<br>
-**[Download for macOS](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.0/JustComets-2026.11.0-arm64.dmg)** - macOS 14 or later, Apple silicon, 42 MB
+**[Download for Windows](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.1/JustComets-2026.11.1-setup-x64.exe)** - Windows 10 and 11, 64-bit, 66 MB<br>
+**[Download for Linux](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.1/JustComets-2026.11.1-x86_64.AppImage)** - 64-bit PC, AppImage, 72 MB<br>
+**[Download for macOS](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.1/JustComets-2026.11.1-arm64.dmg)** - macOS 14 or later, Apple silicon, 57 MB
 
-Released on 2026-11-25 &nbsp;&middot;&nbsp; [How to install](#download-and-install) &nbsp;&middot;&nbsp; [What is new](RELEASE-NOTES.md) &nbsp;&middot;&nbsp; [All versions and checksums](../../releases)
+Released on 2026-11-28 &nbsp;&middot;&nbsp; [How to install](#download-and-install) &nbsp;&middot;&nbsp; [What is new](RELEASE-NOTES.md) &nbsp;&middot;&nbsp; [All versions and checksums](../../releases)
 <!-- /latest-version -->
 
 </div>
@@ -136,14 +136,14 @@ the network keeps the recipe, not only the result, and no file you read is ever 
 ## Download and install
 
 <!-- latest-files -->
-The files of the latest version, **2026.11.0 (beta)** - a click on a file downloads it. Every version, with its
+The files of the latest version, **2026.11.1 (beta)** - a click on a file downloads it. Every version, with its
 checksums, is on the [releases page](../../releases).
 
 | System | File | Size |
 | --- | --- | --- |
-| Windows 10 and 11, 64-bit | [`JustComets-2026.11.0-setup-x64.exe`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.0/JustComets-2026.11.0-setup-x64.exe) | 51 MB |
-| Linux, 64-bit PC (glibc 2.28 or newer, such as RHEL / Rocky 8, Debian 10, Ubuntu 20.04 and later) | [`JustComets-2026.11.0-x86_64.AppImage`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.0/JustComets-2026.11.0-x86_64.AppImage) | 58 MB |
-| macOS 14 Sonoma or later, Apple silicon | [`JustComets-2026.11.0-arm64.dmg`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.0/JustComets-2026.11.0-arm64.dmg) | 42 MB |
+| Windows 10 and 11, 64-bit | [`JustComets-2026.11.1-setup-x64.exe`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.1/JustComets-2026.11.1-setup-x64.exe) | 66 MB |
+| Linux, 64-bit PC (glibc 2.28 or newer, such as RHEL / Rocky 8, Debian 10, Ubuntu 20.04 and later) | [`JustComets-2026.11.1-x86_64.AppImage`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.1/JustComets-2026.11.1-x86_64.AppImage) | 72 MB |
+| macOS 14 Sonoma or later, Apple silicon | [`JustComets-2026.11.1-arm64.dmg`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.11.1/JustComets-2026.11.1-arm64.dmg) | 57 MB |
 <!-- /latest-files -->
 
 `SHA256SUMS.txt` on the releases page has the SHA-256 checksum of every file. Please compare it with your download:
