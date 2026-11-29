@@ -159,6 +159,8 @@ The macOS app carries no library besides Qt: it uses the system's own frameworks
 
 Trademarks: ASIAIR (ZWO), StellarMate (Ikarus Technologies), N.I.N.A. (Nighttime Imaging 'N' Astronomy, Stefan Berg
 and contributors), KStars and Ekos (KDE), Astrometrica (Herbert Raab),
-Houdini (Side Effects Software), MountWizzard4, CCDCommander and other product names belong to their owners and are used only to
-describe file-format compatibility or another program's method or format (Astrometrica, in the name of the FoCAs
-photometry) or, for Houdini, whose mouse and keys the network editor of Image Processing follows.
+Houdini (Side Effects Software), Tycho Tracker (Daniel Parrott), MountWizzard4, CCDCommander and other product names
+belong to their owners and are used only to describe file-format compatibility or another program's method or format
+(Astrometrica, in the name of the FoCAs photometry) or, for Houdini, whose mouse and keys the network editor of Image
+Processing follows, and for Tycho Tracker, whose image layout the annotated observation image of Astrometry and
+Photometry follows.
