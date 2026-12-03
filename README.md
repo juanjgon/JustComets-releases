@@ -104,7 +104,8 @@ of its coma.
   and the distances, elongation, phase and magnitude of the night fetched online - or typed by hand.
 - Your telescope, camera and site in the band, kept as presets for each setup.
 - Marks on the object, and enlarged details in a corner, also in false color or with isophotes to show a coma's shape.
-- A JPG named from the observation (`c2099a1-20261012-950.jpg`); the picture you opened is never changed.
+- A JPG, PNG or TIFF, with a name suggested from the observation (`c2099a1-20261012-950.jpg`); the picture you opened
+  changes only when you choose to overwrite it.
 
 [More about image annotation](FEATURES.md#image-annotation)
 
@@ -186,11 +187,16 @@ None of these is needed to start; none is part of JustComets.
 
 ## Online services and privacy
 
-JustComets sends nothing to its author: no statistics, no tracking, no automatic update check. Some features ask
-public services for data when you use them - the Minor Planet Center, NASA/JPL (Horizons and the Small-Body
-Database), Gaia stars from CDS VizieR or ARI Heidelberg, and the weekly comet information of Seiichi Yoshida
-(aerith.net) - and send them only what the question needs, such as a designation, an observatory code, a time or a
-field of the sky. Images, file names and equipment data are never sent. A report goes to the Minor Planet Center only
+JustComets sends nothing to its author: no statistics, no tracking, no automatic update check. The button **Updates**
+asks GitHub whether there is a newer version, only when you press it, and sends nothing about you or your computer (GitHub sees
+your network address, as every web page does).
+Some features ask public services for data - the Minor Planet Center, NASA/JPL (Horizons and the Small-Body
+Database), Gaia stars from CDS VizieR or ARI Heidelberg, the weekly comet information of Seiichi Yoshida
+(aerith.net), the COBS Comet Observation Database (cobs.si) and images of the Digitized Sky Survey from CDS hips2fits or
+NASA SkyView - and send them only what the question needs, such as a designation, an observatory code (or, without
+one, the coordinates of your site), a time or a
+field of the sky. Most are asked when you use them, a few by themselves: the MPC's orbit files are kept current every
+week; the manual lists the others. Images, file names and equipment data are never sent. A report goes to the Minor Planet Center only
 when you send it and confirm. The user's manual lists every service and what it receives.
 
 ## License

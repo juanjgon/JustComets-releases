@@ -47,7 +47,7 @@ not accept it, do not install or use the Software.
    is licensed under the Creative Commons Attribution-ShareAlike 4.0 International license
    (licenses/CC-BY-SA-4.0.txt), not under this license: you may copy, change and redistribute that table under
    that license, also separately from the Software, and sections 2 and 3 do not restrict this. The same holds for
-   the star table in catalogs/HYG, adapted from the HYG database and licensed under the same CC BY-SA 4.0 license,
+   the star tables in catalogs/HYG, adapted from the HYG database and licensed under the same CC BY-SA 4.0 license,
    and for the constellation tables in catalogs/Constellations, adapted from d3-celestial and licensed under the
    BSD 3-Clause license (licenses/BSD-3-Clause-d3-celestial.txt).
 

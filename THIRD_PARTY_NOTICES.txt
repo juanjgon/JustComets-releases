@@ -82,24 +82,26 @@ https://creativecommons.org/licenses/by-sa/4.0/).
 ==================================================================================================================
 4. HYG database (bundled data: bright stars)
 ==================================================================================================================
-The file catalogs/HYG/stars.csv installed with JustComets is adapted from the HYG database v4.4, Copyright (c)
-David Nash (astronexus) and contributors (https://codeberg.org/astronexus/hyg), licensed under the Creative
-Commons Attribution-ShareAlike 4.0 International license (licenses/CC-BY-SA-4.0.txt,
+The files catalogs/HYG/stars.csv and catalogs/HYG/appulse.csv installed with JustComets are adapted from the
+HYG database v4.4, Copyright (c) David Nash (astronexus) and contributors (https://codeberg.org/astronexus/hyg),
+licensed under the Creative Commons Attribution-ShareAlike 4.0 International license (licenses/CC-BY-SA-4.0.txt,
 https://creativecommons.org/licenses/by-sa/4.0/).
 
-- The adapted table (the stars of magnitude 6.5 and brighter, a few columns) is licensed under the same license,
-  CC BY-SA 4.0, and not under the JustComets Freeware License: you may copy, change and pass it on under
-  CC BY-SA 4.0, on its own.
+- The adapted tables (the stars of magnitude 6.5 and brighter with a few columns, and the stars of magnitude 8.0
+  and brighter with their position, magnitude and Hipparcos number) are licensed under the same license,
+  CC BY-SA 4.0, and not under the JustComets Freeware License: you may copy, change and pass them on under
+  CC BY-SA 4.0, on their own.
 - What was changed, the sources the HYG database credits (Hipparcos, the Yale Bright Star Catalog, the Gliese
   catalog, the IAU Working Group on Star Names) and the checksums are in catalogs/HYG/NOTICE.txt.
-- The HYG database and this table come without warranties of any kind.
-- JustComets reads the table to show bright stars. The data license does not apply to the program.
+- The HYG database and these tables come without warranties of any kind.
+- JustComets reads the tables to show bright stars and to warn when a comet passes close to a star. The data
+  license does not apply to the program.
 
 ==================================================================================================================
-5. d3-celestial (bundled data: constellation lines and names)
+5. d3-celestial (bundled data: constellation lines, names and boundaries)
 ==================================================================================================================
-The files catalogs/Constellations/lines.csv and names.csv installed with JustComets are adapted from the data
-files of d3-celestial, Copyright (c) 2015, Olaf Frohn (https://github.com/ofrohn/d3-celestial), under the BSD
+The files catalogs/Constellations/lines.csv, names.csv and regions.csv installed with JustComets are adapted from
+the data files of d3-celestial, Copyright (c) 2015, Olaf Frohn (https://github.com/ofrohn/d3-celestial), under the BSD
 3-Clause license, whose full text and copyright notice are in licenses/BSD-3-Clause-d3-celestial.txt and in
 catalogs/Constellations/NOTICE.txt (with what was changed and the checksums). The data come without warranties
 of any kind, as that license says.
@@ -117,6 +119,43 @@ of any kind, as that license says.
 - JPL Horizons and Small-Body Database (SBDB) APIs, Solar System Dynamics group, Jet Propulsion Laboratory,
   California Institute of Technology, NASA.
 - Comet weekly information by Seiichi Yoshida (www.aerith.net).
+- COBS Comet Observation Database (https://cobs.si), Crni Vrh Observatory: the lists of observable, recently
+  observed comets and their magnitudes that the Observation Planner asks for.
+  Credit: COBS Comet Observation Database - CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+  JustComets holds and redistributes none of these data: a list is downloaded when the user asks for it and is
+  shown as received, filtered by magnitude.
+- Digitized Sky Survey (DSS), the sky images of the Conjunctions window of the Observation Planner, downloaded when
+  the user asks for them (or has ticked "Get images automatically", or lets the PDF's export download the missing
+  ones) through hips2fits of the CDS, Strasbourg, France
+  (DSS2 color; its tiles are CNRS/Unistra and carry ODbL 1.0) or, when it does not answer, SkyView of NASA (DSS2
+  red). JustComets ships none of these images. License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0,
+  as https://archive.stsci.edu/publishing/data-use says: free for scientific, educational and non-profit purposes,
+  not for commercial use. That holds for every image shown by JustComets or kept in a PDF it writes, and for what
+  the user does with them. The acknowledgement:
+  The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG
+  W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on
+  Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form
+  with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas
+  (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The
+  Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from
+  the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin
+  Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California
+  Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory
+  Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and
+  Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates
+  of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial
+  Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for
+  sky-survey work at the ST ScI is provided by the European Southern Observatory. Copyright of the plates: the UK
+  SERC/PPARC (Royal Observatory Edinburgh), the Anglo-Australian Observatory Board, the California Institute of
+  Technology, and AURA. Color images: Digitized Sky Survey - STScI/NASA, Colored & Healpixed by CDS (CNRS/Unistra).
+  This research made use of hips2fits, a service provided by CDS. We acknowledge the use of NASA's SkyView facility
+  (https://skyview.gsfc.nasa.gov) located at NASA Goddard Space Flight Center. The images are under CC BY-NC-SA 4.0
+  (https://creativecommons.org/licenses/by-nc-sa/4.0/): not for commercial use. JustComets draws its marks over
+  them and can show them brighter.
+- GitHub (https://github.com, GitHub, Inc.): the list of the published versions of JustComets, read from GitHub's
+  public REST API only when the user presses "Updates" or "Check again". Nothing about the user or the computer is sent;
+  GitHub sees the network address, as for any web page, under its own privacy statement. JustComets is not affiliated
+  with GitHub.
 
 ==================================================================================================================
 7. Optional external programs (not included)

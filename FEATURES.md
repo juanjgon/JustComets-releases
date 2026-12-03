@@ -41,13 +41,15 @@ The planner answers one question: which comets and asteroids can I observe tonig
 
 ![The settings above the table: targets, session, constraints and options](images/planner-settings.png)
 
-1. **Your site**: your MPC observatory code (its coordinates are downloaded once) and its time zone, with summer time.
+1. **Your site**: your MPC observatory code (its coordinates are downloaded once) - or, without a code, your own site
+   by its longitude, latitude and altitude - and its time zone, with summer time.
 2. **The night**: the evening it begins; it runs from sunset to sunrise, or between times you type. **Start Now**
    plans the rest of the night under way.
 3. **The targets**: up to 80, typed by designation or name - comets (`10P`, `C/2026 A2`), numbered asteroids,
    provisional designations, names - or picked from lists: the comets of Seiichi Yoshida's weekly page (aerith.net),
-   the MPC's possible comets, the newest comets, and catalogs of all asteroids, all comets and near-Earth asteroids,
-   filtered by magnitude and by whether they rise at your site.
+   the MPC's possible comets, the newest comets, catalogs of all asteroids, all comets and near-Earth asteroids,
+   filtered by magnitude and by whether they rise at your site, and the comets that COBS (the Comet Observation
+   Database, cobs.si) lists as observable tonight and observed lately, with their observed brightness.
 4. **The positions**: from the Minor Planet Center or NASA/JPL Horizons. The Sun and the Moon are computed on your
    computer.
 5. **The rules** of your sky and your mount, and **Fetch and plan**.
@@ -65,7 +67,7 @@ then gives extra time to the ones you prioritize.
 | Gaps | Time between two blocks for the mount to move and settle. |
 | Meridian | Whether a block may cross the meridian: freely when your mount flips by itself, or within limits you set after the transit. |
 | One side | Only east or only west of the meridian, below a highest elevation. |
-| Preferences | Avoid the Moon, prefer brighter targets. |
+| Preferences | Avoid the Moon; prefer brighter targets, or give fainter ones a longer slot by their magnitude. |
 
 ### Reading and changing the plan
 
@@ -73,7 +75,10 @@ then gives extra time to the ones you prioritize.
 
 The table says, for each target, whether it was scheduled and if not why, its block, its elevation at both ends, its
 transit, its position and motion, its predicted magnitude and its distances from the Earth and the Sun. Set the
-exposure of each target in its row: the number of frames of its block follows from it.
+exposure of each target in its row: the number of frames of its block follows from it. Two columns say what a
+target passes close to tonight - Messier and Caldwell objects, planets and other comets within 3 degrees, NGC and IC
+objects within half a degree - and which stars of magnitude 8 or brighter it passes within an arcminute of during
+its block, with the time, so that a star on the nucleus can be avoided.
 
 ![The graph of the night: twilight, the Moon and every target's elevation, with the blocks of the plan drawn thick](images/planner-graph.png)
 
@@ -96,13 +101,30 @@ night with that horizon over it, the planned targets where they are, and the pat
 **Sessions** keep a whole night - targets, exposures, rules, the fetched positions and your changes - and open again
 without the internet. **Presets** keep the rules of a site or a setup under a name.
 
+**Conjunctions** looks ahead: for every comet of the MPC's comet file, day by day over the coming months, it finds
+when the comet passes close to a deep-sky object, a planet or another comet - brighter than a magnitude you set, far
+enough from the Sun to be seen - in a second or so. Select one, and the sky behind it is shown: the object, the comet
+at its closest, its path with the hours or the dates, north and east and a scale bar, over the bright stars or, when you
+ask for it, over an image of the Digitized Sky Survey in color, as bright as you like. The list, with the pictures you
+got or with all of them downloaded in one go, becomes a PDF to print or to share; every image carries its credit, and
+none of them is for commercial use.
+
+**Auto exposure** sets the exposure time of each target from its motion - the longest in which it moves no more than
+a part of a star's size on your sensor, between a shortest and a longest exposure and in steps of your choice.
+
+**Report** writes the planned night as a PDF for visual observers: a data list of one or a few pages, or a full
+report with a page for each object - a wide and a narrow finder chart with stars to magnitude 12 from Gaia DR3, the
+object's way through the night with a mark for each hour, comparison stars labeled with their V magnitudes, an
+hourly ephemeris with the directions of the tails, and an observation form in the order of the ICQ and COBS reports;
+bold, with the constellation figures and the object's constellation, made to be read under a red lamp.
+
 ### Exporting the plan
 
 ![The settings of the N.I.N.A. export](images/planner-export-nina.png)
 
 | Export | For | What it writes |
 | --- | --- | --- |
-| N.I.N.A. advanced sequence | N.I.N.A. 3.2 or later | One target per block, waiting for its start, slewing, plate solving and centering, autofocus and guiding when chosen, light frames until the block ends, meridian flips; unpark and park, cooling and warming. |
+| N.I.N.A. advanced sequence | N.I.N.A. 3.2 or later | One target per block, waiting for its start, slewing, plate solving and centering, autofocus and guiding when chosen, light frames until the block ends, meridian flips; unpark and park, cooling and warming; when chosen, a filter of its own for a comet, N.I.N.A.'s autofocus triggers, connecting the equipment, and tonight's comets in N.I.N.A.'s Targets panel. |
 | StellarMate / Ekos plan | KStars/Ekos | A schedule with a capture sequence per target, with your folders, filter, camera format, gain, offset and the handling of aborted jobs. |
 | CCDCommander plan | CCDCommander | A list of actions: wait, slew, plate solve and sync, images, guiding and dithering, a hard stop at the end of each block. |
 | ZWO ASIAIR targets | The ASIAIR app | The targets and their positions, to paste into its plan. |
@@ -131,8 +153,8 @@ the limits by which a report is graded.
    against Gaia. The results go to a folder beside the frames: **your frames are never changed**. A second run does
    only what is not done yet. While it works, a window shows the step of every frame in progress, the time left, the
    results so far and the last frame done, and asks before it cancels.
-3. **The known objects** in each frame, from the MPC's orbit files (and the MPC's candidates of the night): double-click
-   your target, and its ephemeris gives the viewer its predicted place and every measurement its O-C. They are listed
+3. **The known objects** in each frame, from the MPC's orbit files (and the MPC's candidates of the night): the object
+   your frames are named after becomes the target by itself (or double-click another), and its ephemeris gives the viewer its predicted place and every measurement its O-C. They are listed
    brightest first, each name colored by its kind - comet, asteroid or unconfirmed candidate.
 
 ![The Objects tab: the comet found in the frame, with its magnitude, motion and place](images/astrometry-objects.jpg)
@@ -185,16 +207,18 @@ problem, or the way you measure a coma.
 
 - **The viewer**: zoom, 1:1, rotation, color, invert, false color and isophotes, the solution's stars and the known
   objects marked, frames that stay aligned on the stars or on the target, blinking, a display stretch that never
-  changes a measurement.
-- **Annotated images** of an observation as JPG, PNG or TIFF, and **animated GIFs** of an object's observations.
+  changes a measurement; and, written over the image, what you are measuring - the target, single image, stack or
+  blink, a check of your pick, warnings -, with north and east, a scale bar and the photometry aperture.
+- **Annotated images** of an observation as JPG, PNG or TIFF, and **animated GIFs** of an object's observations,
+  drawn with the parts you choose: reticle, target square, boxes of data, compass, enlarged view.
 - **Offline**: with the Gaia stars of a field kept, or with catalog files, plate solving and measuring need no internet.
 
 ## Image Annotation
 
 A picture of a comet or an asteroid made ready to share: a band under the image with the object's name, your
-equipment, the exact observation from your MPC report and the observing geometry, marks that point at the object, and
-enlarged details, and the dust tail a comet should have. The picture you open is never changed; the result is a
-new JPG or TIFF.
+equipment, the exact observation from your MPC report and the observing geometry, marks that point at the object,
+enlarged details, the dust tail a comet should have, and the names of the sky around it. The result is a new JPG, PNG
+or TIFF; the picture you open changes only when you choose to overwrite it.
 
 ![Image Annotation: the settings on the left, and on the right the picture as it will be exported, with its band](images/annotation-window.png)
 
@@ -203,14 +227,16 @@ new JPG or TIFF.
 1. **Open image...**: a JPG, PNG, TIFF or BMP picture of the object.
 2. **The observation**: choose your MPC report - from Astrometry and Photometry or from another program - and one of
    its observations. It gives the band its line of astrometry, the designation, the date and the observatory, which
-   also name the exported file (`c2099a1-20261012-950.jpg`).
+   also suggest the name of the exported file (`c2099a1-20261012-950.jpg`). A picture can be annotated and exported
+   without a report too.
 3. **The name and the geometry**: the full name of the object is looked up online, and the distances from the Earth
    and the Sun, the elongation, the phase and the model magnitude at the time of the observation are fetched from the
    MPC or JPL Horizons. Both can be typed by hand instead, and what you type is never overwritten.
 4. **The exposures**, a heading and any text of your own.
 5. **Your equipment**: three lines - telescope and camera; orientation, scale and binning; observer, place and
    observatory - kept as a **preset** for each setup, or taken from the report's header.
-6. **The look** of the band, the marks and the details, then **Export JPG...** (or TIFF).
+6. **The look** of the band, the marks and the details, then **Export...** as JPG, PNG or TIFF - or
+   **Overwrite image...**, which asks first.
 
 ![The Astrometry tab: the MPC report and its observations, one chosen for the band](images/annotation-astrometry.png)
 
@@ -244,6 +270,21 @@ Processing and by Image Annotation keep it in the file (AVM metadata, which othe
 a picture without it is plate-solved against Gaia stars. The manual explains the model with a diagram.
 
 ![Comet 10P/Tempel 2 with its syndynes, synchrones and directions](images/annotation-dust-10p.jpg)
+
+### The sky over your picture
+
+With the same plate solution, the **sky overlay** names what your picture shows, each part with its own tick box:
+
+- a **grid** of right ascension and declination, its spacing automatic or chosen;
+- the **stars** to magnitude 8, with their names and magnitudes;
+- the **deep-sky objects** of Messier, Caldwell, NGC and IC, with their numbers;
+- the **constellations** - lines, names and borders -, the **ecliptic** and the **planets**;
+- the other **comets** and the **asteroids** of the field at the moment of your observation, from the MPC's orbit files.
+
+Labels move around their marks to keep clear of each other, of the comet and of the dust tail model, and you choose how
+many there are at most, their size and their colors.
+
+![A made-up wide picture in Leo and Cancer with the sky overlay](images/annotation-sky-wide.jpg)
 
 **Sessions** keep everything of an annotation - the paths, the object, the observation, the geometry and every
 setting - and open again without the internet; the fields remember the values you used last.
@@ -341,6 +382,8 @@ minutes on an 8-core PC. The threads, the memory and the size of the cache are y
 
 ![The Settings window: the look and the language](images/settings-window.png)
 
+- **Updates**: a button says whether there is a newer version and what is new in it, and opens its download page. It asks
+  GitHub only when you press it; the program downloads and installs nothing by itself.
 - **Privacy**: no account, no statistics, no tracking, no automatic update check. Public services are asked only for
   what a feature needs - a designation, an observatory code, a time, a field of the sky - and images, file names and
   equipment data are never sent.
