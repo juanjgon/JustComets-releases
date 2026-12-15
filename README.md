@@ -70,6 +70,8 @@ target into the night.
 
 - Targets typed by designation or name, or picked from lists: comets of the week, the MPC's possible comets, the
   newest comets, catalogs of asteroids and comets filtered by magnitude.
+- Near-Earth objects: the MPC's confirmation pages, close approaches and the impact risk list, with a verdict for your
+  telescope, and where an uncertain object may be beside your camera's field.
 - Your horizon in four directions, twilight, the Moon, block lengths, the meridian rules of your mount.
 - A graph of the night with every target's elevation, and blocks you can move, swap and fill by hand.
 - Exports for **N.I.N.A.**, **KStars/Ekos (StellarMate)**, **CCDCommander** and the **ZWO ASIAIR**, ready to run.
@@ -88,6 +90,8 @@ a double click - in single frames or in stacks that follow its motion.
 - Positions and magnitudes measured together, with the quality of the report graded before you send it.
 - Comet photometry in the way of FoCAs (Cometas_Obs), ADES and 80-column reports, and sending to the MPC after your
   confirmation.
+- Candidates of the NEO Confirmation Page: stacked on their motion, checked, measured also when they trail, and reported
+  the way the MPC asks for.
 - Your positions compared with those of other stations, and annotated images and animated GIFs of the night.
 
 [More about astrometry and photometry](FEATURES.md#astrometry-and-photometry)
@@ -190,13 +194,13 @@ None of these is needed to start; none is part of JustComets.
 JustComets sends nothing to its author: no statistics, no tracking, no automatic update check. The button **Updates**
 asks GitHub whether there is a newer version, only when you press it, and sends nothing about you or your computer (GitHub sees
 your network address, as every web page does).
-Some features ask public services for data - the Minor Planet Center, NASA/JPL (Horizons and the Small-Body
-Database), Gaia stars from CDS VizieR or ARI Heidelberg, the weekly comet information of Seiichi Yoshida
+Some features ask public services for data - the Minor Planet Center, NASA/JPL (Horizons, the Small-Body
+Database, Scout, the close approaches and Sentry's risk list), Gaia stars from CDS VizieR or ARI Heidelberg, the weekly comet information of Seiichi Yoshida
 (aerith.net), the COBS Comet Observation Database (cobs.si) and images of the Digitized Sky Survey from CDS hips2fits or
 NASA SkyView - and send them only what the question needs, such as a designation, an observatory code (or, without
 one, the coordinates of your site), a time or a
 field of the sky. Most are asked when you use them, a few by themselves: the MPC's orbit files are kept current every
-week; the manual lists the others. Images, file names and equipment data are never sent. A report goes to the Minor Planet Center only
+week, and after a report was sent to the MPC the program asks it once what became of it; the manual lists the others. Images, file names and equipment data are never sent. A report goes to the Minor Planet Center only
 when you send it and confirm. The user's manual lists every service and what it receives.
 
 ## License

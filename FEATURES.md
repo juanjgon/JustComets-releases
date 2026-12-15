@@ -1,7 +1,7 @@
 # A tour of JustComets
 
 What JustComets does and how you work with it, module by module - enough to know whether it is the program for you
-without installing it. Every picture was made by the program itself, from made-up comets and a made-up night. Inside
+without installing it. Every picture was made by the program itself, from made-up objects and made-up nights. Inside
 the program, the **Documentation** tab has the whole user's manual, a reference of every control and node, tutorials
 and a glossary.
 
@@ -17,6 +17,10 @@ and a glossary.
 - [Image Processing](#image-processing)
 - [The whole program](#the-whole-program)
 - [What JustComets needs](#what-justcomets-needs)
+
+For observers of near-Earth objects: [finding and planning them](#near-earth-objects-and-candidates),
+[measuring them](#candidates-of-the-confirmation-pages) and
+[reporting them](#reports-of-candidates-and-of-your-own-discoveries).
 
 ## A night with JustComets
 
@@ -112,6 +116,52 @@ none of them is for commercial use.
 **Auto exposure** sets the exposure time of each target from its motion - the longest in which it moves no more than
 a part of a star's size on your sensor, between a shortest and a longest exposure and in steps of your choice.
 
+### Finding targets
+
+The planner opens on the tab **Find targets**: choose comets, near-Earth objects or asteroids, choose a list, and see what
+each object does over your site tonight - whether and for how long it is up in the dark, its best altitude and when, how
+far from the Moon - before you put it into your plan.
+
+![Find targets: a list of comets, with the altitude of the selected one through the night](images/planner-find-comets.png)
+
+Comets come from Seiichi Yoshida's weekly page (aerith.net), from COBS, the Comet Observation Database, with their observed
+brightness, from the Minor Planet Center's newest comets and from its file of all comet orbits; asteroids and near-Earth
+asteroids from its files too. The lists read last stay on your computer for a night without the internet.
+
+### Near-Earth objects and candidates
+
+The same tab answers the question of an observer who follows up new discoveries: what is worth observing
+from here tonight, and can my telescope do it?
+
+![Find targets: the candidates of a confirmation page, the verdict for the telescope, and where the selected one may be](images/planner-find.png)
+
+It reads five more lists when you ask for them:
+
+| List | From | What it has |
+| --- | --- | --- |
+| NEO Confirmation Page (NEOCP) | Minor Planet Center | New objects that may be near the Earth and wait for confirmation |
+| Possible Comet Confirmation Page (PCCP) | Minor Planet Center | New objects that may be comets |
+| Close approaches | NASA/JPL | Known objects that pass the Earth, within the days and the distance you choose |
+| Impact risk list (Sentry) | NASA/JPL | Objects with a possible impact, with its probability and the Palermo and Torino scales |
+| NEOs needing observations | Minor Planet Center | Objects with a poorly known orbit, by the date they were last observed |
+
+- **A verdict for your telescope.** From its aperture, your camera and your sky - or the limiting magnitude you know
+  it has - each object is feasible, with the minutes it costs, marginal or not feasible, with the reason.
+- **What your site sees.** The motion, the altitude now and at its best, the hours it can be observed and its distance
+  to the Moon, from the object's own ephemeris; the scores and the impact rating of NASA/JPL's Scout beside the MPC's.
+- **Where it may be.** The uncertainty cloud of the selected object, or the error ellipse of one with a designation,
+  beside the field of your camera, over the next 12 hours.
+- **Into the plan.** Add the ones you choose: their exposure follows their motion, and a block warns when the object
+  crosses too much of the field or when one field does not hold its uncertainty. **Add and plan in a free gap** takes in
+  an object that turns up during the night without moving any other block.
+- **During the night.** Leave the tab open with its automatic refresh on: **Changes** says what is new, what got new
+  observations and what became of the objects that left a page. A planned candidate that moved is marked, and **Update
+  plan** takes its newer positions; then export the plan again.
+
+![The panel My telescope: what the verdicts are worked out from](images/planner-find-telescope.png)
+
+### The observing report
+
 **Report** writes the planned night as a PDF for visual observers: a data list of one or a few pages, or a full
 report with a page for each object - a wide and a narrow finder chart with stars to magnitude 12 from Gaia DR3, the
 object's way through the night with a mark for each hour, comparison stars labeled with their V magnitudes, an
@@ -154,8 +204,9 @@ the limits by which a report is graded.
    only what is not done yet. While it works, a window shows the step of every frame in progress, the time left, the
    results so far and the last frame done, and asks before it cancels.
 3. **The known objects** in each frame, from the MPC's orbit files (and the MPC's candidates of the night): the object
-   your frames are named after becomes the target by itself (or double-click another), and its ephemeris gives the viewer its predicted place and every measurement its O-C. They are listed
-   brightest first, each name colored by its kind - comet, asteroid or unconfirmed candidate.
+   your frames are named after becomes the target by itself (or double-click another), and its ephemeris gives the viewer
+   its predicted place and every measurement its O-C. They are listed brightest first, placed as seen from your site, each
+   name colored by its kind - comet, asteroid, near-Earth object or unconfirmed candidate.
 
 ![The Objects tab: the comet found in the frame, with its magnitude, motion and place](images/astrometry-objects.jpg)
 
@@ -170,6 +221,24 @@ the limits by which a report is graded.
 5. **Check** the observations and the report quality, then **report** and **send**.
 
 ![The Observations tab: every accepted measurement, with its time, position, magnitude and O-C](images/astrometry-observations.jpg)
+
+### Candidates of the confirmation pages
+
+A candidate has no good orbit yet: it is faint, often fast, and not quite where the prediction puts it. JustComets finds
+the candidates of the NEOCP and the PCCP in your frames and helps you to be sure of what you measure.
+
+![A faint candidate, marked on a stack of 18 frames aligned on its motion](images/astrometry-candidate-stacked.jpg)
+
+- **The uncertainty cloud** of a candidate is drawn over the frame. When nothing is at the predicted place, Ctrl+click
+  (Cmd+click on a Mac) inside the cloud: the frames are stacked again along the variant orbit nearest to that point.
+- **Check detection** stacks the same frames in three separate sets and shows in how many of them the object is found:
+  a real one is in all three, a chance grouping of noise seldom is.
+- **Trails**: an object that moves too much in one exposure is measured as a line of its known motion, with its magnitude
+  in an aperture of the same shape.
+- **The clock**: for a fast object the error of the time can be larger than that of the position. The table says so, and
+  the report tells it to the MPC.
+
+![Check detection: the object found in three separate stacks, with its uncertainty cloud over the image](images/astrometry-detection.jpg)
 
 ### Photometry and FoCAs
 
@@ -195,6 +264,26 @@ right. Every send is recorded, and accepted observations are never sent twice by
 
 ![The confirmation before a report is sent](images/astrometry-send.png)
 
+### Reports of candidates, and of your own discoveries
+
+- **Batches**: the MPC wants candidates in messages of their own. The report is divided, each part with the kind of
+  object and the key word the MPC asks for, and each sent by its own confirmation.
+- **Before you send**, Report quality looks at how many positions each night has and how long they span, at what
+  Check detection said of a stack, and at your O-C along and across the motion - with **Other stations**, beside those of
+  the other observers of the same candidate, which can show an error of your clock.
+- **A NEO candidate of your own**: an object that is in no list and moves like a near-Earth one can be sent as one, once
+  it has three positions in one night and, when they were measured on stacks that follow it, Check detection found it.
+- **The MPC's answer**: after a send to the production service, the table says what became of each observation: in
+  process, on the confirmation page, identified with a designation, published. For an object that proves false or
+  artificial the program says which of the MPC's codes withdraws it.
+
+![The batch of the candidates, before it is sent](images/astrometry-send-batch.png)
+
+![The column MPC: what became of each observation](images/astrometry-mpc-answer.png)
+
+JustComets does not search your frames for unknown moving objects, and it computes no orbits: they come from the MPC and
+JPL.
+
 ### Comparing stations
 
 Your positions of an object compared with those other observatories reported to the MPC in the same weeks, each
@@ -210,13 +299,18 @@ problem, or the way you measure a coma.
   changes a measurement; and, written over the image, what you are measuring - the target, single image, stack or
   blink, a check of your pick, warnings -, with north and east, a scale bar and the photometry aperture.
 - **Annotated images** of an observation as JPG, PNG or TIFF, and **animated GIFs** of an object's observations,
-  drawn with the parts you choose: reticle, target square, boxes of data, compass, enlarged view.
+  in the layout you choose - boxes of data over the image, or JustComets, with the image left free and the data in a
+  panel beside it - and with the parts you choose: the directions of the Sun, the motion and the tail, a scale bar in
+  kilometres at the object, a coma profile, an orbit sketch and more.
+- **The coma and the tail** of a comet measured on its image - the diameter, the length and the position angle -, and
+  for an object that is not a known comet a report of its activity prepared for the MPC, sent when you confirm it.
 - **Offline**: with the Gaia stars of a field kept, or with catalog files, plate solving and measuring need no internet.
 
 ## Image Annotation
 
-A picture of a comet or an asteroid made ready to share: a band under the image with the object's name, your
-equipment, the exact observation from your MPC report and the observing geometry, marks that point at the object,
+A picture of a comet or an asteroid made ready to share: bands under the image, above it or laid over it, with the
+object's name, your equipment, the exact observation from your MPC report and the observing geometry, each in the
+corner you choose; marks that point at the object,
 enlarged details, the dust tail a comet should have, and the names of the sky around it. The result is a new JPG, PNG
 or TIFF; the picture you open changes only when you choose to overwrite it.
 
@@ -234,8 +328,9 @@ or TIFF; the picture you open changes only when you choose to overwrite it.
    MPC or JPL Horizons. Both can be typed by hand instead, and what you type is never overwritten.
 4. **The exposures**, a heading and any text of your own.
 5. **Your equipment**: three lines - telescope and camera; orientation, scale and binning; observer, place and
-   observatory - kept as a **preset** for each setup, or taken from the report's header.
-6. **The look** of the band, the marks and the details, then **Export...** as JPG, PNG or TIFF - or
+   observatory - and a credit line, kept with the look of the bands as a **preset** for each setup, or taken from the
+   report's header.
+6. **The look** of the bands, the marks and the details, then **Export...** as JPG, PNG or TIFF - or
    **Overwrite image...**, which asks first.
 
 ![The Astrometry tab: the MPC report and its observations, one chosen for the band](images/annotation-astrometry.png)
@@ -248,8 +343,12 @@ or TIFF; the picture you open changes only when you choose to overwrite it.
   in **false color** or with **isophotes**, the contours of equal brightness that show the shape of a coma.
 - **Image adjustments**: brightness, contrast, saturation and color balance of the picture itself, without touching
   the band, the marks or the details.
-- **The band**: its fonts, colors, widths, margins and height, and which of its parts are shown. A line too long for
-  the band is never cut silently: the export asks first.
+- **The bands**: seven sets of texts - object, exposures, equipment, credit, astrometry (as the MPC record, or
+  readable), observing geometry, notes -, each in one of four corners, in the order and size you choose; a band under
+  the picture and one above it, each outside the picture or laid over it at an opacity; the picture turned or mirrored.
+  A line too long for its corner is never cut silently: the export asks first.
+
+![The object at the top right, in a band over the picture; the astrometry readable and a credit line](images/annotation-layout.png)
 
 ![The Equipment tab: the three lines of the band, kept as a preset](images/annotation-equipment.png)
 
@@ -373,11 +472,12 @@ minutes on an 8-core PC. The threads, the memory and the size of the cache are y
 ## The whole program
 
 - **Help in the program**, in every language of the program: a user's manual, a reference of every control and every
-  node, tutorials (comet astrometry to the MPC, an annotated comet image, Image Processing basics, a deep-sky picture,
-  LRGB and narrowband) and a glossary. **F1** or the **?** of a window opens the entry of what is under the mouse.
+  node, tutorials (comet astrometry to the MPC, a near-Earth candidate planned, measured and reported, an annotated comet
+  image, Image Processing basics, a deep-sky picture, LRGB and narrowband) and a glossary.
+  **F1** or the **?** of a window opens the entry of what is under the mouse.
 - **Languages**: English and Spanish.
-- **Object lists** color each name by its kind - comets, asteroids, unconfirmed candidates - with a legend beside
-  them.
+- **Object lists** color each name by its kind - comets, asteroids, near-Earth objects, unconfirmed candidates - with a
+  legend beside them.
 - **Looks**: dark, light, or the one of your system.
 
 ![The Settings window: the look and the language](images/settings-window.png)

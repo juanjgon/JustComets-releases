@@ -114,16 +114,25 @@ of any kind, as that license says.
   https://www.cosmos.esa.int/web/gaia/dpac/consortium). Gaia data are licensed under CC BY-SA 3.0 IGO.
 - VizieR catalogue access tool, CDS, Strasbourg, France (DOI 10.26093/cds/vizier).
 - Gaia TAP service of the Astronomisches Rechen-Institut (ARI), Zentrum fuer Astronomie, Universitaet Heidelberg.
-- Minor Planet Center (IAU MPC): orbit catalogs, ephemerides, NEOCP/PCCP pages, observations and the ADES
-  submission service.
+- Minor Planet Center (IAU MPC): orbit catalogs, ephemerides, NEOCP/PCCP pages, the dates of last observation of
+  unusual minor planets, observations and the ADES submission service.
 - JPL Horizons and Small-Body Database (SBDB) APIs, Solar System Dynamics group, Jet Propulsion Laboratory,
-  California Institute of Technology, NASA.
-- Comet weekly information by Seiichi Yoshida (www.aerith.net).
+  California Institute of Technology, NASA; with the SBDB Close-Approach Data API, the coming close approaches of
+  near-Earth objects that the Observation Planner's Find targets tab lists.
+- JPL Sentry API, Center for Near-Earth Object Studies (CNEOS), Jet Propulsion Laboratory, California Institute
+  of Technology, NASA: the impact risk list that the Observation Planner's Find targets tab lists.
+- JPL Scout API, Center for Near-Earth Object Studies (CNEOS), Jet Propulsion Laboratory, California Institute
+  of Technology, NASA: the scores, impact rating and uncertainty of the objects of the NEO Confirmation Page,
+  and their ephemerides when the Minor Planet Center's confirmation service has none.
+- Comet weekly information by Seiichi Yoshida (www.aerith.net): the weekly comets that the Observation Planner's
+  Find targets tab lists. The page is downloaded when the user asks for it; JustComets includes and passes on none
+  of it, and keeps the last one on the user's computer only.
 - COBS Comet Observation Database (https://cobs.si), Crni Vrh Observatory: the lists of observable, recently
   observed comets and their magnitudes that the Observation Planner asks for.
   Credit: COBS Comet Observation Database - CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
-  JustComets holds and redistributes none of these data: a list is downloaded when the user asks for it and is
-  shown as received, filtered by magnitude.
+  JustComets includes and redistributes none of these data: a list is downloaded when the user asks for it, and the
+  last one is kept on the user's computer, where the planner shows it beside values it works out itself from the
+  Minor Planet Center's orbits.
 - Digitized Sky Survey (DSS), the sky images of the Conjunctions window of the Observation Planner, downloaded when
   the user asks for them (or has ticked "Get images automatically", or lets the PDF's export download the missing
   ones) through hips2fits of the CDS, Strasbourg, France
