@@ -4,6 +4,71 @@ What is new in each version of JustComets, newest first. The same notes are in t
 (**Documentation**, **Release notes**). The files of every version are on the [releases page](../../releases);
 what JustComets does is in [the tour of its features](FEATURES.md).
 
+## 2026.12.2 (beta)
+
+Released on 2026-12-24.
+
+**Headlines**
+
+- **The help was rewritten**: shorter pages, numbered pictures, diagrams of every workflow and more tutorials (see Tutorials).
+- **Run your telescope from JustComets (beta)**: the versions for Linux and for the Raspberry Pi 5 have the Observatory Control Center (see Observatory Control Center).
+- **A package for the Raspberry Pi 5** (see Installing).
+- **The rotation period of an asteroid** from its light curve, in Astrometry and Photometry, and the Observation Planner finds the asteroids worth one - with how sure their known periods are, their amplitudes and the light curves already published - and plans a whole night for one (see Rotation from the light curve).
+
+**New**
+
+- **Help**: rewritten for people in a hurry: every page begins with what it is for, pictures show the part they are about with numbered marks, diagrams show how things follow one another, tutorials say what you should see after each step and what to do when you do not, and the Reference has tables of the controls of each window. There are new tutorials for a first try of each module (see Tutorials).
+- **Observatory Control Center (beta)**, in JustComets for Linux and the Raspberry Pi 5: takes frames, points and centers the telescope, guides, and runs whole nights from the planner's plan, through INDI. It moves real equipment and has been tried on one real rig: a window says so before the tab opens, and This is a beta says what was tried and what to do first. Its help is in every version, with a tutorial for your own rig.
+- **Raspberry Pi 5**: JustComets with all its modules, as a package for Raspberry Pi OS (64-bit, Debian 13 or later), which can start with the desktop (see Installing).
+- **Observatory Control Center**: six new tutorials, step by step: a first guided exposure, autofocus for the first time, a horizon mapped with a sky scan, polar alignment without the pole, a meridian flip and a first night left alone (see Tutorials).
+- **Astrometry and Photometry**: the light curve of an asteroid, in the new tab **Light curve** under the viewer (a new button expands those tabs to the whole tab): measured over one night or several, it gives the rotation period and the amplitude, with the evidence and a suggested quality code, says what could still be wrong with them, keeps a study of each asteroid with one result per apparition, and writes the pictures, the line for the Minor Planet Bulletin and an ALCDEF file; in the planner, Find targets lists the asteroids for a light curve, with their known periods and how sure each is, their amplitudes, what makes one difficult, a suggested exposure and the light curve of an ALCDEF file, and a target can have a **Max time** of its own for a whole night, its block placed first when it has priority (Asteroids for a light curve) (see Rotation from the light curve, and the tutorial on three real nights).
+- **Astrometry and Photometry**: the annotated image, its export and the animated GIF can show a **sky overlay** - the RA/Dec grid, the Gaia stars with their magnitudes, deep-sky objects, the other comets and asteroids of the field and the constellation - with the new part **Sky** (see The sky overlay).
+- **Astrometry and Photometry**: the orbit sketch of the annotated image also shows Jupiter and Saturn on their orbits when the object is near them or beyond.
+- **Astrometry and Photometry**: **Remove gradients (synthetic flat)** in Configuration, **Calibration**, takes the sky glow, the moonlight and what a flat leaves out of every frame, for a night without flats; the stars' magnitudes, measured against the sky around them, stay as they are (see Once: the configuration).
+- **Astrometry and Photometry**: two more sources of Gaia stars, **ESA's Gaia archive** and **GAVO**, asked one after the other when VizieR and ARI Heidelberg both fail, or first when chosen in Configuration, **Catalog**; the light curve of an asteroid, whose comparison stars need star colors, asks an online source for its field when the reduced GRAPPA3E has none, and says so (see Configuration).
+- **Astrometry and Photometry**: in frames taken long ago, an object whose orbit's epoch is more than 400 days from the image's date (a comet's more than 800) is marked with "~" in the objects table and the viewer, as its place may be off, and the status line warns when most orbits are that old.
+- **Astrometry and Photometry**: **This is the target** gives a candidate found away from its predicted place its name, for the object just measured (tab Centroid fit) or for rows of the table Observations; known asteroids and stars at the place are looked for first (see This is the target).
+- **Astrometry and Photometry**: a night plan (`.jcplan`) or the journal of a night in the folder of the frames is read by itself, so a candidate is recognized days later, on another computer or after it left its page (see Which candidates the list has).
+- **Astrometry and Photometry**: a new tutorial for an object that is in no list.
+- **Astrometry and Photometry**: frames compressed with fpack (`.fz`), as public archives such as that of the Las Cumbres Observatory give them, are read without decompressing them first, and frames whose file names hold no object can be grouped by their OBJECT card and night (Configuration, **Group frames by**; see A session, step by step).
+- **Observation Planner**: a new tutorial, Observe a near-Earth candidate: the clock, the pointing and the frames of the night.
+- **Observation Planner**: **Save PNG...** under the sky image of the Conjunctions window saves the picture of a conjunction with its marks as a PNG file of 3600 x 2700 pixels, its image downloaded at that size and the credit in a corner (see The sky behind a conjunction).
+- **Image Processing**: **File input** reads frames compressed with fpack (`.fz`) too, from a folder with a pattern such as `*.fz`.
+
+**Changed**
+
+- **The license** says more about equipment: what can be damaged, that JustComets is not a safety device, and what is yours to watch (sections 7 and 8). It is now in Spanish too, and the Spanish text prevails: both are on the **About and Licensing** page and beside the program.
+- **Astrometry and Photometry**: reports leave out the magnitude of an object that is saturated or has a star in its aperture, comets included, and still send its position (see What the report says of each position).
+- **Astrometry and Photometry**: a stack of a candidate that Check detection did not confirm is sent only after you tick **Send the unconfirmed stacks too**; a send whose answer was lost says **Answer not known**, and the next report leaves its observations out (see Reporting a candidate).
+- **Astrometry and Photometry**: a candidate no longer gives its name to a measurement near its predicted place when another known object is nearer or a star stands there; the log says so (see Candidates).
+- **Astrometry and Photometry**: the blink is a bar under the viewer in place of a window, with its own choice of holding the **Stars** or the **Object** still (the stars at first, then the last choice); the viewer's **Align** sets only the stacks (see The viewer).
+- **Astrometry and Photometry**: the layout of the annotated image with boxes over the image is now called **Classic** (its button in **Parts** and its name in Configuration, **Output**); nothing else changes.
+- **Astrometry and Photometry**: while the objects of an image are looked for, the viewer and the target line say so and the status line shows how far the search has gone; a comet that the group names by its designation (and the OBJECT card too, when there is one) becomes the target as soon as the comets are read, without waiting seconds for the asteroids.
+- **Observation Planner**: every export points at the target's place at the middle of its block; N.I.N.A., StellarMate and CCDCommander had that of its start (see Exporting the plan).
+- **Observation Planner**: the block of a candidate is as long as its verdict asks for, 10 minutes at the least, in place of **Min** and **Max allocated time**, and its exposure from motion has a finer step; other objects are planned as before (see The block of a candidate).
+- **Observation Planner**: in **Find targets**, a candidate that needs several fields is counted with one stack in each and the other positions only where it is found; one that trails a little, or is up only for the length of its own block, is no longer Marginal for it; and **Every** goes on reading the pages while you work in another tab, as long as one of them is the **Source** (see What your telescope can do).
+- **Observation Planner**: **Add and plan in a free gap** in **Find targets** also works without a plan - the object is added with priority and **Fetch and plan** places its block first -, and when the plan has no free time for it, it asks whether to plan the whole night again with it first; **Auto exposure** needs no plan either (see Into the plan's free time).
+- **Observation Planner**: in **Find targets**, the MPC's file of all asteroids is read in seconds instead of minutes; it is read down to magnitude 21 (18 before), and from **V from** on.
+- **Observation Planner**: **My telescope** in **Find targets** sets the focal length, the pixel size and the image scale too, the same as in **Auto exposure**, and the camera's field follows them at once.
+- **Observation Planner**: the observing report's credits give Gaia DR3's license as ESA publishes it, CC BY-NC 3.0 IGO (not for commercial use without ESA's permission), and no longer say that the report's charts and star tables may be shared under CC BY-SA 4.0.
+- **Image Processing**: **Comet gas and dust** on **Automatic**, with the reduced GRAPPA3E and **Download Gaia stars** on, takes the color of sunlight from the Gaia stars, where it took the average star: an old project may look slightly different.
+
+**Fixed**
+
+- **Astrometry and Photometry**: a frame whose DATE-OBS holds only the date takes its hour from TIME-OBS or a card like it; without any the frame is not used, where midnight was taken before; and a time that looks like local time, or a rig's clock that was not synchronized, is warned about before a report is sent (see Notes about the time).
+- **Astrometry and Photometry**: a temporary designation of 8 characters can be reported in ADES.
+- **Astrometry and Photometry**: the marks of objects near the Earth in a frame, and the local ephemeris, are no longer up to a minute or two of arc off their place: the Earth's position is worked out more precisely.
+- **Astrometry and Photometry**: with JPL Horizons as the ephemeris source, a session whose hours hold the target's rise, transit or set at the observer's site no longer falls back to another ephemeris.
+- **Astrometry and Photometry**: the asteroid of frames taken years ago, such as an archive's, is chosen as the target: an orbit for a date years away had put a near-Earth asteroid degrees from its place.
+- **Astrometry and Photometry**: a field kept from the reduced GRAPPA3E, which has no star colors, is no longer used once an online source is chosen.
+- **Astrometry and Photometry**: the uncertainty ellipse of a candidate was missing for some objects whose uncertainty map the MPC does have (in a session made before, press **Refresh candidates**); so was the MPC's cloud in **Find targets**, for an object that passes near the Earth when Scout gives none.
+- **Astrometry and Photometry**: the Configuration window fits a small screen: its tabs scroll, and OK and Cancel stay in reach.
+- **Observation Planner**: **Fetch and plan** that fails, is cancelled or misses an object that has a block leaves the plan you had.
+- **Observation Planner**: with the reduced GRAPPA3E, which has no star colors, the observing report gave Gaia's G magnitudes as V: it now asks the online services for the colors, and without them it says so and lists no comparison stars (see The observing report).
+- **Observation Planner**: in **Find targets**, the uncertainty ellipse of an object is no longer read from the wrong columns at a half hour in which it rises, transits or sets.
+- **Observation Planner**: the MPC's file of all asteroids (300 MB) also arrives over a slow line - the download has 6 hours instead of 20 minutes -, and one that failed is not begun again by itself for a day.
+- **Image Processing**: **Color calibration** (Photometric) could not work with the reduced GRAPPA3E, which has no star colors: with **Download Gaia stars** on it now gets them online, and otherwise it says what is missing.
+
 ## 2026.12.1 (beta)
 
 Released on 2026-12-15.

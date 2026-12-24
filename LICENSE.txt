@@ -1,5 +1,5 @@
 JustComets Freeware License
-Version 2026.12.1 (beta), December 2026
+Version 2026.12.2 (beta), December 2026
 
 Copyright (c) 2026 Juanjo Gonzalez. All rights reserved.
 Contact: info@cieloprofundo.net
@@ -39,7 +39,8 @@ not accept it, do not install or use the Software.
 4. Third-party components
    The Software uses the Qt libraries under the GNU Lesser General Public License version 3 (licenses/LGPL-3.0.txt,
    which incorporates licenses/GPL-3.0.txt). The Qt libraries are supplied as separate library files (DLL files on
-   Windows, shared libraries in the Linux AppImage, frameworks in the macOS app). You may replace them with your
+   Windows, shared libraries in the Linux AppImage, frameworks in the macOS app); the Raspberry Pi package contains
+   no Qt libraries and uses the shared libraries of the operating system. You may replace them with your
    own modified, interface-compatible build of the same Qt version, and you may reverse engineer the
    Software to the extent needed to debug such modifications. Where to obtain the Qt source code is stated in
    THIRD_PARTY_NOTICES.txt. The Microsoft Visual C++ runtime installed with the Software is subject to Microsoft's
@@ -53,7 +54,7 @@ not accept it, do not install or use the Software.
 
 5. Online services and privacy
    Some features contact third-party services (for example the Minor Planet Center, NASA/JPL, CDS VizieR and the
-   ARI Heidelberg Gaia service). Their use is subject to the terms of those providers. You are responsible for the
+   Gaia services of ARI Heidelberg, ESA and GAVO). Their use is subject to the terms of those providers. You are responsible for the
    observations and reports you send, in particular any submission to the Minor Planet Center. The Software does
    not send any information to the author.
 
@@ -69,17 +70,28 @@ not accept it, do not install or use the Software.
    solution, astrometric or photometric measurement or report produced with the Software; check results before
    publishing or submitting them.
 
+   Parts of the Software command astronomical equipment, directly or through plans that other programs run. They are
+   beta versions, tried on very little equipment. They can malfunction at any time and damage mounts, telescopes,
+   cameras, cables, buildings or other property, and injure people. The Software is not a safety device: its limits,
+   its emergency stop and its warnings can fail. You decide to use it with equipment at your own risk. You are
+   responsible for trying it first without equipment, for setting and checking the limits, for supervising the
+   equipment in person with an independent way to cut its power, and for keeping people clear of it. If you leave the
+   equipment unattended, you take on that risk.
+
+   The author is a private person who gives the Software away free of charge, without any commercial activity.
+
 8. Limitation of liability
    TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR
    OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH
-   THE SOFTWARE OR ITS USE, INCLUDING LOSS OF DATA, OBSERVING TIME OR EQUIPMENT. This limitation does not apply to
-   liability for wilful misconduct or gross negligence, to death or personal injury, or to any other liability that
-   cannot be excluded or limited under applicable law (including article 1102 of the Spanish Civil Code and
-   mandatory consumer protection rules).
+   THE SOFTWARE OR ITS USE, INCLUDING LOSS OF DATA OR OBSERVING TIME AND DAMAGE TO OR LOSS OF EQUIPMENT AND OTHER
+   PROPERTY. Nothing in sections 7 and 8 limits or excludes liability for wilful misconduct or gross negligence, for
+   death or personal injury, or any other liability that cannot be excluded or limited under applicable law (including
+   article 1102 of the Spanish Civil Code and mandatory consumer protection rules). Nothing in this license
+   acknowledges a liability that the law does not impose.
 
 9. Termination
    This license ends automatically if you breach any of its terms. You must then stop using and distributing the
-   Software and delete all copies. Sections 6 to 8 and 10 survive termination.
+   Software and delete all copies. Sections 6 to 8, 10 and 11 survive termination.
 
 10. Governing law and jurisdiction
    This license is governed by the laws of Spain. Any dispute is submitted to the courts of Spain. If you are a
@@ -89,4 +101,5 @@ not accept it, do not install or use the Software.
 11. Entire license
    This is the complete license for the Software. If any provision is held invalid or unenforceable, it is limited
    to the minimum extent necessary and the remaining provisions stay in effect. Any permission beyond this license
-   must be given by the author in writing.
+   must be given by the author in writing. The license is published in English (LICENSE.txt) and in Spanish
+   (LICENSE-es.txt), with the same content; if the two differ, the Spanish text prevails.

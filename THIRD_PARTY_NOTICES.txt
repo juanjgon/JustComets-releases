@@ -16,6 +16,12 @@ Public License version 3 (licenses/GPL-3.0.txt).
   macOS app the Qt*.framework folders in JustComets.app/Contents/Frameworks and the plugins in Contents/PlugIns.
 - The Qt libraries are unmodified builds of Qt 6.8.3 from the official Qt distribution (MSVC 2022 x64 on Windows,
   gcc_64 on Linux, the macOS build reduced to its arm64 part on macOS).
+- The Raspberry Pi package (JustComets-<version>-arm64.deb) contains no Qt library, plugin or translation: JustComets
+  is linked dynamically to the Qt 6 of the operating system (Raspberry Pi OS / Debian), which apt installs from the
+  system's own package repositories and which is Qt under the same licenses. Its version is the system's, not 6.8.3;
+  its source is Debian's (https://sources.debian.org: qt6-base, qt6-svg, qt6-wayland, qt6-imageformats,
+  qt6-translations; or "apt source" on the Pi), and its notices are in /usr/share/doc. What this section says below
+  about source, replacement and third-party code of the shipped Qt files is about the packages that carry them.
 - Corresponding source code: the shipped Qt libraries and plugins belong to the qtbase module, except Qt6Svg.dll and
   imageformats/qsvg.dll (the SVG pictures of the help; libQt6Svg and libqsvg, QtSvg.framework on Linux and macOS),
   which belong to the qtsvg module, and the Wayland libraries and plugins of the Linux AppImage
@@ -30,6 +36,8 @@ Public License version 3 (licenses/GPL-3.0.txt).
   --appimage-extract), replace the libraries in squashfs-root/usr/lib and start squashfs-root/AppRun (or make an
   AppImage of the folder again with appimagetool). macOS: replace the frameworks in JustComets.app/Contents/Frameworks
   and sign the app again ad hoc (codesign --force --deep --sign - JustComets.app), as the release itself is signed.
+  Raspberry Pi: install your own build of the system's Qt packages, or name the folder of a compatible build in
+  LD_LIBRARY_PATH.
 - Qt's own translations of its standard texts (translations/qtbase_<language>.qm) are unmodified files of the Qt
   6.8.3 qttranslations module, under the same licenses; their source is
   https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qttranslations-everywhere-src-6.8.3.zip
@@ -111,14 +119,31 @@ of any kind, as that license says.
 ==================================================================================================================
 - Gaia DR3: this work uses data from the European Space Agency (ESA) mission Gaia
   (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC,
-  https://www.cosmos.esa.int/web/gaia/dpac/consortium). Gaia data are licensed under CC BY-SA 3.0 IGO.
+  https://www.cosmos.esa.int/web/gaia/dpac/consortium). Gaia data are distributed by ESA under CC BY-NC 3.0 IGO
+  (https://creativecommons.org/licenses/by-nc/3.0/igo/; credit: ESA, Gaia DPAC; commercial use needs ESA's
+  authorisation, https://www.cosmos.esa.int/web/gaia-users/license). JustComets redistributes none of these data,
+  beyond single values shown in some pictures of its help.
 - VizieR catalogue access tool, CDS, Strasbourg, France (DOI 10.26093/cds/vizier).
 - Gaia TAP service of the Astronomisches Rechen-Institut (ARI), Zentrum fuer Astronomie, Universitaet Heidelberg.
+- ESA Gaia Archive (https://gea.esac.esa.int/archive/), ESA's ESAC Science Data Centre, asked when VizieR and ARI
+  fail or when chosen in the Configuration.
+- GAVO Data Center (https://dc.g-vo.org), German Astrophysical Virtual Observatory, Heidelberg: its table
+  gaia.dr3lite, 'Gaia DR3 source catalogue "light"'; this work is based in part on services provided by the GAVO
+  data center.
 - Minor Planet Center (IAU MPC): orbit catalogs, ephemerides, NEOCP/PCCP pages, the dates of last observation of
   unusual minor planets, observations and the ADES submission service.
 - JPL Horizons and Small-Body Database (SBDB) APIs, Solar System Dynamics group, Jet Propulsion Laboratory,
   California Institute of Technology, NASA; with the SBDB Close-Approach Data API, the coming close approaches of
-  near-Earth objects that the Observation Planner's Find targets tab lists.
+  near-Earth objects that the Observation Planner's Find targets tab lists; and SBDB's physical parameters, the
+  known rotation period of an asteroid shown by Astrometry and Photometry's light curve page (Known period); and the
+  SBDB Query API, the known rotation periods of the Observation Planner's Light curve list (Known periods), which
+  come from the Asteroid Lightcurve Database (Warner, B. D., Harris, A. W., Pravec, P., Icarus 202, 134-146, 2009).
+- Asteroid Lightcurve Database (LCDB), copyright Brian D. Warner, its public summary from the Minor Planet Observer's
+  site (minplanobs.org): the quality codes of the known rotation periods in the Observation Planner's Light curve
+  list (LCDB summary) and, from the summary kept there, on Astrometry and Photometry's light curve page. Citation: Warner, B.D., Harris, A.W., Pravec, P. (2009). Icarus 202, 134-146. Updated [the
+  date of the summary used, shown in the program; 2023-10-01 when this was written].
+  http://www.MinorPlanet.info/php/lcdb.php. The summary is downloaded when the user asks for it; JustComets includes
+  and passes on none of it, and keeps the last one on the user's computer only.
 - JPL Sentry API, Center for Near-Earth Object Studies (CNEOS), Jet Propulsion Laboratory, California Institute
   of Technology, NASA: the impact risk list that the Observation Planner's Find targets tab lists.
 - JPL Scout API, Center for Near-Earth Object Studies (CNEOS), Jet Propulsion Laboratory, California Institute
@@ -135,11 +160,12 @@ of any kind, as that license says.
   Minor Planet Center's orbits.
 - Digitized Sky Survey (DSS), the sky images of the Conjunctions window of the Observation Planner, downloaded when
   the user asks for them (or has ticked "Get images automatically", or lets the PDF's export download the missing
-  ones) through hips2fits of the CDS, Strasbourg, France
+  ones, or saves a picture as a PNG file) through hips2fits of the CDS, Strasbourg, France
   (DSS2 color; its tiles are CNRS/Unistra and carry ODbL 1.0) or, when it does not answer, SkyView of NASA (DSS2
   red). JustComets ships none of these images. License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0,
   as https://archive.stsci.edu/publishing/data-use says: free for scientific, educational and non-profit purposes,
-  not for commercial use. That holds for every image shown by JustComets or kept in a PDF it writes, and for what
+  not for commercial use. That holds for every image shown by JustComets or kept in a PDF or PNG it writes (a PNG
+  has the credit in its corner and this acknowledgement in its text fields), and for what
   the user does with them. The acknowledgement:
   The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG
   W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on
@@ -170,13 +196,16 @@ of any kind, as that license says.
 7. Optional external programs (not included)
 ==================================================================================================================
 - ASTAP, the Astrometric STAcking Program by Han Kleijn (https://www.hnsky.org/astap.htm). JustComets can run an
-  ASTAP installation chosen by the user as a fallback plate solver. ASTAP and its star databases are not part of
+  ASTAP installation chosen by the user as a plate solver: a fallback for its own solver, and in the Observatory
+  Control Center the solver it starts with where ASTAP is installed. ASTAP and its star databases are not part of
   JustComets and are distributed by their author under their own terms.
-- INDI Library (https://indilib.org): the INDI server and its device drivers. JustComets has code that can
-  connect to an INDI server over the network and, on Linux and macOS, start and stop one that the user has
-  installed. INDI and its drivers are not part of JustComets, contain no JustComets code and are distributed by
+- INDI Library (https://indilib.org): the INDI server and its device drivers. The Observatory Control Center (in the
+  packages for Linux and the Raspberry Pi) works through them: it connects to an INDI server over the network, and
+  starts and stops one that the user has installed, with its drivers, as separate programs. INDI and its drivers are not part of JustComets, contain no JustComets code and are distributed by
   their authors under their own terms (the INDI Library under the GNU LGPL version 2.1 or later; individual drivers
-  under their own licenses). JustComets contains no INDI code: it speaks the published INDI protocol with its own software.
+  under their own licenses, some with a camera maker's own closed library). JustComets contains no INDI code: it
+  speaks the published INDI protocol with its own software. It is not affiliated with the INDI project or with the
+  makers of the equipment.
 - RC Astro's stand-alone tools (https://www.rc-astro.com): the program "rc-astro" with BlurXTerminator,
   NoiseXTerminator and StarXTerminator. The Image Processing tab can run an rc-astro installation that the user
   has installed and licensed, as a separate program, as RC Astro's integration guide describes. The program, its
@@ -204,11 +233,23 @@ offered for download on the same page as the AppImage; a runtime rebuilt from th
 AppImage's files in place of this one (appimagetool --runtime-file).
 The copyright notices and license texts of all of them are in licenses/Linux-AppImage-notices.txt.
 The macOS app carries no library besides Qt: it uses the system's own frameworks (TLS through Secure Transport).
+The Raspberry Pi package carries no library at all: Qt, OpenSSL and the rest are the system's own packages.
+
+==================================================================================================================
+9. Las Cumbres Observatory frames in the help's pictures
+==================================================================================================================
+The pictures of the help's tutorial "the rotation period of an asteroid" (help/<language>/images/tutorial-rotation-*)
+show public frames of (154244) 2002 KL6 taken with the 0.4-m telescopes at Haleakala and Teide operated by Las Cumbres
+Observatory (LCO, https://lco.global), as displayed and measured by JustComets. LCO's data are licensed under Creative
+Commons Attribution-NonCommercial (https://creativecommons.org/licenses/by-nc/4.0/). JustComets includes none of the
+frames themselves.
 
 Trademarks: ASIAIR (ZWO), StellarMate (Ikarus Technologies), N.I.N.A. (Nighttime Imaging 'N' Astronomy, Stefan Berg
-and contributors), KStars and Ekos (KDE), Astrometrica (Herbert Raab),
+and contributors), KStars and Ekos (KDE), Raspberry Pi (Raspberry Pi Ltd), Debian (Software in the Public Interest,
+Inc.), Linux (Linus Torvalds), ZWO, Star Adventurer (Sky-Watcher), Astrometrica (Herbert Raab),
 Houdini (Side Effects Software), Tycho Tracker (Daniel Parrott), MountWizzard4, CCDCommander and other product names
-belong to their owners and are used only to describe file-format compatibility or another program's method or format
+belong to their owners and are used only to name the systems and equipment JustComets works with, to describe
+file-format compatibility or another program's method or format
 (Astrometrica, in the name of the FoCAs photometry) or, for Houdini, whose mouse and keys the network editor of Image
 Processing follows, and for Tycho Tracker, whose image layout the annotated observation image of Astrometry and
 Photometry follows.

@@ -1,0 +1,107 @@
+Licencia freeware de JustComets
+Versión 2026.12.2 (beta), diciembre de 2026
+
+Copyright (c) 2026 Juanjo Gonzalez. Todos los derechos reservados.
+Contacto: info@cieloprofundo.net
+
+Esta licencia se aplica al programa compilado JustComets, a su instalador, a su documentación y a los archivos de
+datos que el autor distribuye con él (en conjunto, el "Software"). No se aplica a los componentes de terceros que
+enumera THIRD_PARTY_NOTICES.txt; cada uno se rige por su propia licencia, y nada de lo dispuesto aquí limita los
+derechos que esas licencias le conceden. Al instalar, copiar o usar el Software, usted acepta esta licencia. Si no la
+acepta, no instale ni use el Software.
+
+1. Concesión de uso
+   El autor le concede una licencia gratuita, no exclusiva y mundial para instalar y usar el Software en cualquier
+   número de ordenadores y para cualquier fin lícito, incluido el uso personal, educativo, científico, en
+   asociaciones y profesional.
+
+2. Redistribución
+   Puede copiar y redistribuir el Software de forma gratuita, siempre que:
+   a) se distribuya completo y sin modificar, tal como lo publica el autor (el instalador o el paquete de la versión),
+      con esta licencia, THIRD_PARTY_NOTICES.txt y la carpeta licenses;
+   b) no se cobre cantidad alguna por el Software ni por el acceso a él;
+   c) no se incluya en un lote con otro software, no se venda como parte de otro producto o servicio ni se instale
+      junto con otro software, sin permiso previo y por escrito del autor;
+   d) el Software no se presente como obra de nadie que no sea el autor.
+
+3. Restricciones
+   Salvo en lo que permitan expresamente esta licencia, la ley aplicable o las licencias de los componentes de
+   terceros, no puede:
+   a) modificar ni traducir el Software, ni crear obras derivadas de él;
+   b) descompilar, desensamblar ni someter a ingeniería inversa de otro modo el código del programa JustComets;
+   c) quitar ni alterar ningún aviso de derechos de autor, de licencia o de atribución;
+   d) alquilar, arrendar, vender ni sublicenciar el Software.
+   Estas restricciones no limitan los derechos que el artículo 100 de la Ley de Propiedad Intelectual (Real Decreto
+   Legislativo 1/1996) y la Directiva 2009/24/CE conceden al usuario legítimo, como hacer una copia de seguridad,
+   observar, estudiar y probar el funcionamiento del programa, y descompilarlo en la medida necesaria para la
+   interoperabilidad.
+
+4. Componentes de terceros
+   El Software usa las bibliotecas Qt bajo la GNU Lesser General Public License versión 3 (licenses/LGPL-3.0.txt, que
+   incorpora licenses/GPL-3.0.txt). Las bibliotecas Qt se entregan como archivos de biblioteca separados (archivos DLL
+   en Windows, bibliotecas compartidas en la AppImage de Linux, frameworks en la aplicación de macOS); el paquete para
+   la Raspberry Pi no contiene bibliotecas Qt y usa las bibliotecas compartidas del sistema operativo. Puede
+   sustituirlas por su propia compilación modificada, con interfaz compatible, de la misma versión de Qt, y puede
+   aplicar ingeniería inversa al Software en la medida necesaria para depurar esas modificaciones.
+   THIRD_PARTY_NOTICES.txt indica dónde obtener el código fuente de Qt. El entorno de ejecución de Microsoft Visual C++
+   que se instala con el Software está sujeto a los términos de licencia de Microsoft. La tabla de posiciones de
+   objetos de cielo profundo de la carpeta catalogs/OpenNGC es una adaptación de OpenNGC y tiene la licencia Creative
+   Commons Attribution-ShareAlike 4.0 International (licenses/CC-BY-SA-4.0.txt), y no esta licencia: puede copiarla,
+   modificarla y redistribuirla bajo esa licencia, también por separado del Software, y las secciones 2 y 3 no lo
+   restringen. Lo mismo vale para las tablas de estrellas de catalogs/HYG, adaptadas de la base de datos HYG y con la
+   misma licencia CC BY-SA 4.0, y para las tablas de constelaciones de catalogs/Constellations, adaptadas de
+   d3-celestial y con la licencia BSD 3-Clause (licenses/BSD-3-Clause-d3-celestial.txt).
+
+5. Servicios en línea y privacidad
+   Algunas funciones se conectan a servicios de terceros (por ejemplo, el Minor Planet Center, NASA/JPL, CDS VizieR y
+   los servicios de Gaia de ARI Heidelberg, la ESA y GAVO). Su uso está sujeto a las condiciones de esos proveedores.
+   Usted es responsable de las observaciones y los informes que envíe, en particular de cualquier envío al Minor Planet
+   Center. El Software no envía ninguna información al autor.
+
+6. Titularidad
+   El Software se concede en licencia, no se vende. El autor conserva todos los derechos, la titularidad y la propiedad
+   intelectual del Software que esta licencia no conceda expresamente. Los nombres de productos de terceros se usan
+   solo para describir la compatibilidad y pertenecen a sus propietarios.
+
+7. Ausencia de garantía
+   EN LA MEDIDA EN QUE LO PERMITA LA LEY APLICABLE, EL SOFTWARE SE ENTREGA DE FORMA GRATUITA Y "TAL CUAL", SIN GARANTÍA
+   DE NINGÚN TIPO, EXPRESA O IMPLÍCITA, INCLUIDAS, ENTRE OTRAS, LAS GARANTÍAS DE COMERCIABILIDAD, DE IDONEIDAD PARA UN
+   FIN DETERMINADO Y DE NO INFRACCIÓN DE DERECHOS DE TERCEROS. El autor no garantiza la exactitud de
+   ninguna efeméride, resolución astrométrica, medida astrométrica o fotométrica ni informe hechos con el Software;
+   compruebe los resultados antes de publicarlos o enviarlos.
+
+   Partes del Software dan órdenes a equipo astronómico, directamente o a través de planes que ejecutan otros
+   programas. Son versiones beta, probadas con muy poco equipo. Pueden funcionar mal en cualquier momento y dañar
+   monturas, telescopios, cámaras, cables, edificios u otros bienes, y herir a personas. El Software no es un
+   dispositivo de seguridad: sus límites, su parada de emergencia y sus avisos pueden fallar. Usted decide usarlo con
+   equipo por su cuenta y riesgo. Usted es responsable de probarlo primero sin equipo, de fijar y comprobar los
+   límites, de vigilar el equipo en persona con un medio independiente para cortarle la corriente, y de mantener a las
+   personas apartadas de él. Si deja el equipo sin vigilancia, asume usted ese riesgo.
+
+   El autor es un particular que ofrece el Software de forma gratuita, sin ninguna actividad comercial.
+
+8. Limitación de responsabilidad
+   EN LA MÁXIMA MEDIDA EN QUE LO PERMITA LA LEY APLICABLE, EL AUTOR NO SERÁ RESPONSABLE EN NINGÚN CASO DE
+   RECLAMACIONES, DAÑOS Y PERJUICIOS U OTRAS RESPONSABILIDADES, YA SEAN CONTRACTUALES, EXTRACONTRACTUALES O DE OTRA
+   CLASE, QUE SURJAN DEL SOFTWARE O DE SU USO O QUE ESTÉN RELACIONADOS CON ELLOS, INCLUIDOS LA PÉRDIDA DE DATOS O DE
+   TIEMPO DE OBSERVACIÓN Y LOS DAÑOS EN EL EQUIPO Y EN OTROS BIENES O SU PÉRDIDA. Nada de lo dispuesto en las secciones
+   7 y 8 limita ni excluye la responsabilidad por dolo o culpa grave, por muerte o lesiones, ni ninguna otra
+   responsabilidad que no pueda excluirse o limitarse según la ley aplicable (incluidos el artículo 1102 del Código
+   Civil español y las normas imperativas de protección de los consumidores). Nada de lo dispuesto en esta licencia
+   reconoce una responsabilidad que la ley no imponga.
+
+9. Terminación
+   Esta licencia termina automáticamente si incumple cualquiera de sus condiciones. En ese caso debe dejar de usar y de
+   distribuir el Software y eliminar todas las copias. Las secciones 6 a 8, 10 y 11 siguen vigentes tras la
+   terminación.
+
+10. Ley aplicable y jurisdicción
+   Esta licencia se rige por las leyes de España. Cualquier controversia se somete a los tribunales de España. Si usted
+   es consumidor, esto no le priva de la protección de las normas imperativas de la ley de su país de residencia, ni de
+   su derecho a acudir a los tribunales que la ley le reconozca.
+
+11. Licencia completa
+   Esta es la licencia completa del Software. Si alguna disposición se considera nula o ineficaz, se limita en la
+   medida mínima necesaria y las demás siguen en vigor. Cualquier permiso que exceda de esta licencia debe darlo el
+   autor por escrito. La licencia se publica en inglés (LICENSE.txt) y en español (LICENSE-es.txt), con el mismo
+   contenido; si los dos textos difieren, prevalece el español.

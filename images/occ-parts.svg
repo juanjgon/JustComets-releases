@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="806" height="342" viewBox="0 0 806 342" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="806" height="342" rx="8" fill="#1e2226"/>
+<text x="24" y="32" fill="#ffffff" font-size="17" font-weight="bold">How JustComets reaches the equipment</text>
+<rect x="12" y="52" width="782" height="102" rx="8" fill="#24384a" fill-opacity="0.45"/>
+<text x="44" y="66" fill="#6cb8f0" font-size="11" font-weight="bold">The rig computer, at the telescope</text>
+<path d="M 182.0 109.0 L 213.0 109.0" fill="none" stroke="#a4adb5" stroke-width="1.8"/>
+<path d="M 222.0 109.0 L 213.0 113.5 L 213.0 104.5 z" fill="#a4adb5"/>
+<path d="M 382.0 109.0 L 413.0 109.0" fill="none" stroke="#a4adb5" stroke-width="1.8"/>
+<path d="M 422.0 109.0 L 413.0 113.5 L 413.0 104.5 z" fill="#a4adb5"/>
+<path d="M 582.0 109.0 L 613.0 109.0" fill="none" stroke="#a4adb5" stroke-width="1.8"/>
+<path d="M 622.0 109.0 L 613.0 113.5 L 613.0 104.5 z" fill="#a4adb5"/>
+<path d="M 182.0 277.2 L 303.0 277.2 L 303.0 155.0" fill="none" stroke="#a4adb5" stroke-width="1.8" stroke-dasharray="6,4"/>
+<path d="M 303.0 146.0 L 307.5 155.0 L 298.5 155.0 z" fill="#a4adb5"/>
+<rect x="24" y="74" width="158" height="70" rx="7" fill="#24384a" stroke="#6cb8f0" stroke-width="1.6"/>
+<text x="103" y="106.5" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">JustComets</text>
+<text x="103" y="121.5" fill="#c2cad1" font-size="11" text-anchor="middle">this tab</text>
+<rect x="224" y="74" width="158" height="70" rx="7" fill="#352c4a" stroke="#c3a6f5" stroke-width="1.6"/>
+<text x="303" y="106.5" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">INDI server</text>
+<text x="303" y="121.5" fill="#c2cad1" font-size="11" text-anchor="middle">started with Start</text>
+<rect x="424" y="74" width="158" height="70" rx="7" fill="#352c4a" stroke="#c3a6f5" stroke-width="1.6"/>
+<text x="503" y="106.5" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Drivers</text>
+<text x="503" y="121.5" fill="#c2cad1" font-size="11" text-anchor="middle">one for each kind of device</text>
+<rect x="624" y="74" width="158" height="70" rx="7" fill="#30363b" stroke="#a4adb5" stroke-width="1.6"/>
+<text x="703" y="99.5" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">The equipment</text>
+<text x="703" y="114.5" fill="#c2cad1" font-size="11" text-anchor="middle">cameras, mount, focuser,</text>
+<text x="703" y="128.5" fill="#c2cad1" font-size="11" text-anchor="middle">filter wheel</text>
+<rect x="24" y="242.2" width="158" height="70" rx="7" fill="#24384a" stroke="#6cb8f0" stroke-width="1.6"/>
+<text x="103" y="267.7" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Another computer</text>
+<text x="103" y="282.7" fill="#c2cad1" font-size="11" text-anchor="middle">with this tab and a profile</text>
+<text x="103" y="296.7" fill="#c2cad1" font-size="11" text-anchor="middle">that attaches</text>
+<text x="330.6" y="214.1" fill="#a4adb5" font-size="11" text-anchor="middle">network</text>
+</svg>
