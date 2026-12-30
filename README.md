@@ -109,6 +109,11 @@ target into the night.
 - Your horizon in four directions or drawn point by point (the same file as N.I.N.A.'s), twilight, the Moon, block
   lengths, the meridian rules of your mount.
 - A graph of the night with every target's elevation, blocks you can move, swap and fill by hand, and a sky chart.
+- **Framing**: the field of your camera over the sky, with the coma and tails a comet may have; its center goes into the plan.
+- **A page about any comet or asteroid**: its data from NASA/JPL, the introduction of its Wikipedia article, and its orbit in
+  a graph that turns and moves in time.
+- **The Moon and the planets**: the dark hours of every night of a year, the planets through the night, the events of
+  Jupiter's moons, and planets as targets of the plan.
 - Conjunctions of comets with deep-sky objects, planets and each other in the coming months, and an observing report
   as a PDF for visual observers.
 - **Asteroids for a light curve**: those up for hours tonight whose rotation is unknown or unsure, with the exposure that
@@ -120,7 +125,7 @@ target into the night.
 
 ### Observatory Control Center (beta)
 
-*On Linux and on the Raspberry Pi 5.* The rig in one tab: cameras, mount, focuser and filter wheel, through
+*On Linux and on the Raspberry Pi 5.* The rig in one tab: cameras, mount, focuser, filter wheel, camera rotator and sky quality meter, through
 [INDI](https://indilib.org), the open system of drivers for astronomy equipment. Take the plan of the Observation
 Planner, and it runs the night.
 
@@ -132,6 +137,8 @@ Planner, and it runs the night.
   and graphs say how the night went.
 - **When something fails**: it waits for clouds to pass, recovers a device that stops answering, and when it no longer
   knows where the mount points it stops it and waits for you.
+- **On your phone**: a page that shows the night while it runs, over your own private network. It only shows: nothing can be
+  changed or stopped from it.
 - **Limits you set** for the mount - the lowest elevation, the time past the meridian, how far the axis can turn -
   and an **EMERGENCY STOP** that is always in view.
 
@@ -149,7 +156,7 @@ Planner, and it runs the night.
 > - **What went wrong there**: during a night, JustComets once started the mount's driver again by itself, and its next
 >   GOTO drove the telescope below the horizon. That was corrected, but the correction has been checked only indoors.
 > - **Tried only on simulators so far**: the automatic meridian flip, the sky scan, focuser and autofocus, polar
->   alignment without seeing the pole, live stacking, a filter wheel, recovering from faults and clouds (it failed the one time
+>   alignment without seeing the pole, live stacking, a filter wheel, a camera rotator, a sky quality meter, recovering from faults and clouds (it failed the one time
 >   it was tried on the real rig, and was corrected since), and any equipment plugged into a Linux PC.
 > - **It is not a safety device**: its limits, **EMERGENCY STOP** and its warnings can fail too. Have a way to cut the
 >   mount's power that does not go through the computer.
@@ -221,6 +228,8 @@ the network keeps the recipe, not only the result, and no file you read is ever 
   **Comet gas and dust** shows the comet's gas and dust apart.
 - Background, color calibration (also photometric, with Gaia), stretch, curves, noise reduction, deconvolution, local
   contrast, masks, LRGB and narrowband palettes, pixel math.
+- **Subnetworks and custom nodes**: several nodes as one, with the settings you choose on the outside, kept for every
+  project or shared as a file. Three are ready to use: Calibration, Deep-sky stack and Comet stack.
 - Ready-made networks for one-shot color, comets, mono LRGB and narrowband; fast on long sequences of large frames.
 
 [More about image processing](FEATURES.md#image-processing)
@@ -251,9 +260,15 @@ checksums, is on the [releases page](../../releases).
 `SHA256SUMS.txt` on the releases page has the SHA-256 checksum of every file. Please compare it with your download:
 `Get-FileHash <file>` in Windows PowerShell, `sha256sum <file>` on Linux and the Raspberry Pi, `shasum -a 256 <file>` on macOS.
 
-**Windows.** Run the setup. It can install for all users or for you only. The setup is not signed yet, so Windows
-SmartScreen may show "Windows protected your PC": choose **More info**, then **Run anyway**. Uninstalling never
+**Windows.** Run the setup. It can install for all users or for you only. Uninstalling never
 removes your observations, and keeps your settings unless you ask for them to be removed.
+
+Windows may show "Windows protected your PC". It means that Windows does not know the file, not that it found something
+bad in it: the setup has no digital signature, and Windows warns about such programs until many people have installed
+them, again with every new version. Download it only from this page, compare its SHA-256 as above, and if it is the same
+choose **More info**, then **Run anyway**. If there is no **Run anyway**, the PC accepts only programs that Windows knows
+or that are signed (the Smart App Control of Windows 11, or the rules of a company or a school), and JustComets cannot be
+installed while that is so.
 
 **Linux, 64-bit PC.** The AppImage is the whole program in one file: nothing is installed in the system.
 
@@ -315,7 +330,7 @@ asks GitHub whether there is a newer version, only when you press it, and sends 
 your network address, as every web page does).
 Some features ask public services for data - the Minor Planet Center, NASA/JPL (Horizons, the Small-Body
 Database, Scout, the close approaches and Sentry's risk list), Gaia stars from CDS VizieR, ARI Heidelberg, the ESA Gaia Archive or GAVO, the weekly comet information of Seiichi Yoshida
-(aerith.net), the COBS Comet Observation Database (cobs.si), the summary of the
+(aerith.net), the COBS Comet Observation Database (cobs.si), the introduction of an object's article in Wikipedia, the summary of the
 Asteroid Lightcurve Database (minplanobs.org) and images of the Digitized Sky Survey from CDS hips2fits or
 NASA SkyView - and send them only what the question needs, such as a designation, an observatory code (or, without
 one, the coordinates of your site), a time or a
@@ -337,7 +352,8 @@ Licensing** page) and in Spanish in [LICENSE-es.txt](LICENSE-es.txt), which prev
 JustComets uses third-party components under their own licenses, listed in
 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt): among them the Qt libraries under the GNU LGPL version 3 (where to
 get their source is stated on every release page; the Raspberry Pi package carries no Qt and uses the system's), and
-star, deep-sky and constellation tables adapted from HYG, OpenNGC (both CC BY-SA 4.0) and d3-celestial (BSD 3-Clause).
+star, deep-sky and constellation tables adapted from HYG, OpenNGC (both CC BY-SA 4.0) and d3-celestial (BSD 3-Clause), and terms of the motion of
+Jupiter's moons from Astronomy Engine (MIT).
 
 ## Questions and bug reports
 

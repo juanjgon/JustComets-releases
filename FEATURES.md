@@ -155,6 +155,34 @@ pixels with the sky downloaded at that size; every image carries its credit, and
 **Auto exposure** sets the exposure time of each target from its motion - the longest in which it moves no more than
 a part of a star's size on your sensor, between a shortest and a longest exposure and in steps of your choice.
 
+### Framing a comet
+
+Where do you point the camera so that the tail fits? **Framing** draws the field of your telescope and camera over the bright
+stars or an image of the Digitized Sky Survey, with the coma, the ion tail and the dust tail that an average comet would have
+that night - worked out from its orbit and its magnitude, a guide and not a prediction, which you can correct for each
+comet. Move and turn the field until the picture is as you want it. Its center then follows the comet through the night, or stays at one
+place of the sky, and goes into the plan and every export. Your telescopes and cameras are kept by name, the picture can be saved, and
+**Conjunctions** can show the same tails.
+
+### A page about an object
+
+**Object page...**, a right click away in the list of targets and in **Find targets**, tells what is known of a comet or an
+asteroid: who discovered it and when, its orbit, its size and rotation, its next close approaches, all from NASA/JPL's
+Small-Body Database, and the introduction of its Wikipedia article. Beside it is its orbit among those of the planets: turn it, zoom in, and
+move or play the time. Both services are asked only when you open a page, and the pages you read stay on your computer.
+
+### The Moon and the planets
+
+The tab **Moon** answers the question before the plan: which night? It shows the Moon of each night of a month, with the hours of
+dark sky it leaves at your site, and those hours for 12 months in one strip; choose a night to see it in detail, and **Plan this
+night** takes the planner there.
+
+The tab **Planets** shows how high each planet is through the night, with its brightness, its size and when it rises and sets, and
+puts it into the plan as any other target. It lists the events of Jupiter's four large moons - transits, shadows, eclipses,
+occultations - for the night or up to 30 days ahead, at first only those you can see from your site, good to about a minute (a few
+minutes for Callisto), and draws Jupiter at any moment; the transits of the Great Red Spot, the rings and moons of Saturn, and the next
+oppositions, elongations and conjunctions are there too. Both tabs work without the internet.
+
 ### Finding targets
 
 The planner opens on the tab **Find targets**: choose comets, near-Earth objects or asteroids, choose a list, and see what
@@ -241,7 +269,8 @@ the computer that will run it and shows the first block on its clock.
 
 ## Observatory Control Center
 
-**A beta version, on Linux and on the Raspberry Pi 5.** One tab for the rig: cameras, mount, focuser and filter wheel. It
+**A beta version, on Linux and on the Raspberry Pi 5.** One tab for the rig: cameras, mount, focuser, filter wheel, camera rotator and
+sky quality meter. It
 takes frames, points and centers the telescope, guides, focuses, stacks live, and runs a whole night from a plan.
 
 > [!CAUTION]
@@ -304,7 +333,7 @@ These help you to supervise the mount; they do not replace you, nor the switch o
 
 ### Guiding and focusing
 
-**Guiding** follows a star on the guide camera, calibrates itself, corrects the mount after every guide frame and dithers
+**Guiding** follows one star of the guide camera, or several at once, calibrates itself, corrects the mount after every guide frame and dithers
 between exposures. The graph shows the error, the pulses and the profile of the star.
 
 **Focus** measures the stars of short frames while you move the focuser. **Autofocus** goes through a row of positions, fits a
@@ -335,9 +364,16 @@ and the altitude of every frame.
 
 ![The statistics of a night: its time line, and every frame's stars and star size](images/occ-night-statistics.png)
 
+**The night on your phone** is a page that JustComets serves from the rig computer: the block that runs and its frames, how
+high the targets are, the guiding, the curves of the autofocus runs and what happened. It only shows; nothing can be changed or stopped from it. It reaches your
+phone, wherever you are, through [Tailscale](https://tailscale.com), a private network between your own devices.
+
+![The page on a phone: the night, its frames, the guiding, the focus and the events](images/occ-phone-page.jpg)
+
 ### Also
 
-- **Live stacking**: a stack that grows while you watch, aligned on the stars or on a comet that moves, saved as FITS.
+- **Live stacking**: a stack that grows while you watch, aligned on the stars or on a comet that moves, saved as FITS. Poor
+  frames are left out, and the better ones count for more.
 - **Sky chart**: the sky of the night over your site, with the targets of the plan and where the telescope points.
 - **Sky scan**: the telescope looks at the sky cell by cell and draws a map of what trees and houses hide. The Observation
   Planner can use that map.
@@ -356,7 +392,7 @@ and the altitude of every frame.
 | GOTO, **Stop**, the tracking limits, parking | the sky scan |
 | plate solving and centering | focusing with a motor focuser, and autofocus |
 | guiding | polar alignment without seeing the pole |
-| nights from a plan | live stacking, and a filter wheel |
+| nights from a plan | live stacking, a filter wheel, a camera rotator and a sky quality meter |
 | INDI's watchdog parking the mount | recovering from faults and clouds (tried once on the real rig, where it failed; corrected since), and taking a night up again |
 
 The real rig is one: a Raspberry Pi 5, a Star Adventurer GTi mount and two ZWO cameras. Other mounts and cameras, and any
@@ -629,7 +665,10 @@ changes the files it reads, and every step can be changed again later.
 - **Panels** you arrange as you like - actions, nodes, viewer, parameters, network, in any number - and keep as named
   layouts.
 - **The network editor**: drag nodes in, link them pin to pin, copy, paste, bypass, freeze, group in frames, notes; a
-  thumbnail of every node's result; undo of every change.
+  thumbnail of every node's result; undo of every change. Put nodes that belong together into a **subnetwork**, one node
+  you open with a double click, and choose which of their settings it shows on the outside.
+- **Custom nodes**: save a subnetwork under a name and it is in the list of the nodes, for every project, to share as a
+  file. **Calibration**, **Deep-sky stack** and **Comet stack** come ready-made.
 - **The viewer** shows the result of the node you choose: an automatic or manual display stretch that never changes
   the image, a readout of every channel (and the sky position on a plate-solved image), a grid of the sky, the stars a
   node found, a mask over its image, and the marks and shapes a node lets you draw.
@@ -734,6 +773,6 @@ minutes on an 8-core PC. The threads, the memory and the size of the cache are y
 - For the Observatory Control Center: a Raspberry Pi 5 or a Linux PC at the telescope, [INDI](https://indilib.org) 2.2 with
   the drivers of your equipment, a mount and a camera. ASTAP with a star database solves without internet there.
 - Optional: [ASTAP](https://www.hnsky.org/astap.htm) as a second plate solver; RC Astro's tools for the three RC Astro
-  nodes (they do not exist for the Raspberry Pi).
+  nodes (they do not exist for the Raspberry Pi); Tailscale, with an account of yours, to see the night on a phone.
 
 [Download JustComets](../../releases) &nbsp;&middot;&nbsp; [Back to the front page](README.md)

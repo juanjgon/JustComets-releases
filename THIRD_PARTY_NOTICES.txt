@@ -137,7 +137,14 @@ of any kind, as that license says.
   near-Earth objects that the Observation Planner's Find targets tab lists; and SBDB's physical parameters, the
   known rotation period of an asteroid shown by Astrometry and Photometry's light curve page (Known period); and the
   SBDB Query API, the known rotation periods of the Observation Planner's Light curve list (Known periods), which
-  come from the Asteroid Lightcurve Database (Warner, B. D., Harris, A. W., Pravec, P., Icarus 202, 134-146, 2009).
+  come from the Asteroid Lightcurve Database (Warner, B. D., Harris, A. W., Pravec, P., Icarus 202, 134-146, 2009);
+  and the data of an object (its orbit, discovery, physical parameters, close approaches and moons) shown on the
+  Observation Planner's object pages.
+- Wikipedia (https://www.wikipedia.org): the introduction of the article on an object, shown on the Observation
+  Planner's object pages. The text is by the article's authors, under CC BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/); the page shows it as plain text, unchanged, with the article's
+  title and link, the license and the date it was read. It is read when the user opens the page of an object;
+  JustComets includes and passes on none of these texts, and keeps the last ones on the user's computer only.
 - Asteroid Lightcurve Database (LCDB), copyright Brian D. Warner, its public summary from the Minor Planet Observer's
   site (minplanobs.org): the quality codes of the known rotation periods in the Observation Planner's Light curve
   list (LCDB summary) and, from the summary kept there, on Astrometry and Photometry's light curve page. Citation: Warner, B.D., Harris, A.W., Pravec, P. (2009). Icarus 202, 134-146. Updated [the
@@ -158,8 +165,8 @@ of any kind, as that license says.
   JustComets includes and redistributes none of these data: a list is downloaded when the user asks for it, and the
   last one is kept on the user's computer, where the planner shows it beside values it works out itself from the
   Minor Planet Center's orbits.
-- Digitized Sky Survey (DSS), the sky images of the Conjunctions window of the Observation Planner, downloaded when
-  the user asks for them (or has ticked "Get images automatically", or lets the PDF's export download the missing
+- Digitized Sky Survey (DSS), the sky images of the Conjunctions and Framing windows of the Observation Planner,
+  downloaded when the user asks for them (or has ticked "Get images automatically", or lets the PDF's export download the missing
   ones, or saves a picture as a PNG file) through hips2fits of the CDS, Strasbourg, France
   (DSS2 color; its tiles are CNRS/Unistra and carry ODbL 1.0) or, when it does not answer, SkyView of NASA (DSS2
   red). JustComets ships none of these images. License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0,
@@ -212,6 +219,10 @@ of any kind, as that license says.
   neural network models and its icons are not part of JustComets, are never distributed with it, and are licensed
   to the user by RC Astro, LLC under its own license agreement. The product names are trademarks of their owner and
   are used only to say which program is run.
+- Tailscale (https://tailscale.com), by Tailscale Inc.: a private network between a user's own devices. The page of the
+  Observatory Control Center for a phone is reached through it when the user has installed Tailscale and has an account
+  there. Tailscale is not part of JustComets, which contains none of its code and never starts it; the program and the
+  service are provided to the user by Tailscale Inc. under its own terms and privacy policy. The name is a trademark of its owner.
 
 ==================================================================================================================
 8. Libraries in the Linux AppImage (Linux only)
@@ -244,12 +255,31 @@ Observatory (LCO, https://lco.global), as displayed and measured by JustComets. 
 Commons Attribution-NonCommercial (https://creativecommons.org/licenses/by-nc/4.0/). JustComets includes none of the
 frames themselves.
 
+==================================================================================================================
+10. Astronomy Engine, and the theories behind the planets, the Moon and the simulated comets
+==================================================================================================================
+The places of Jupiter's moons are worked out with the leading terms of the theory L1.2 as chosen in Astronomy Engine
+(https://github.com/cosinekitty/astronomy), Copyright (c) 2019-2025 Don Cross, under the MIT license, whose text is in
+licenses/MIT-AstronomyEngine.txt. JustComets has those terms in its own code and no other part of Astronomy Engine.
+
+The program's own code follows these published works; none of their authors has a part in JustComets:
+- Planets: the theory VSOP87 (P. Bretagnon and G. Francou, Astronomy and Astrophysics 202, 309, 1988), shortened;
+  magnitudes after A. Mallama and J. L. Hilton (Astronomy and Computing 25, 10, 2018); sizes and axes of the
+  International Astronomical Union (IAU).
+- Jupiter's moons: the theory L1.2 (V. Lainey, L. Duriez and A. Vienne, Astronomy and Astrophysics 456, 783, 2006).
+- Saturn's moons: the theory of G. Dourneau (1987), in the short form of J. Meeus, Astronomical Algorithms.
+- The Sun, the Moon and its phases: J. Meeus, Astronomical Algorithms; the Moon after the theory ELP-2000/82 of
+  M. Chapront-Touze and J. Chapront. The seas of the drawn Moon: places and sizes of the IAU's Gazetteer of Planetary
+  Nomenclature, as listed by J. Walker (https://www.fourmilab.ch).
+- Sizes of the simulated comas and tails: formulas by Andreas Kammerer, published by Project Pluto
+  (https://www.projectpluto.com). They are those of an average comet, not a prediction.
+
 Trademarks: ASIAIR (ZWO), StellarMate (Ikarus Technologies), N.I.N.A. (Nighttime Imaging 'N' Astronomy, Stefan Berg
 and contributors), KStars and Ekos (KDE), Raspberry Pi (Raspberry Pi Ltd), Debian (Software in the Public Interest,
 Inc.), Linux (Linus Torvalds), ZWO, Star Adventurer (Sky-Watcher), Astrometrica (Herbert Raab),
-Houdini (Side Effects Software), Tycho Tracker (Daniel Parrott), MountWizzard4, CCDCommander and other product names
+Houdini (Side Effects Software), Tycho Tracker (Daniel Parrott), MountWizzard4, CCDCommander, Wikipedia (Wikimedia Foundation) and other product names
 belong to their owners and are used only to name the systems and equipment JustComets works with, to describe
-file-format compatibility or another program's method or format
+file-format compatibility, a source of data or another program's method or format
 (Astrometrica, in the name of the FoCAs photometry) or, for Houdini, whose mouse and keys the network editor of Image
 Processing follows, and for Tycho Tracker, whose image layout the annotated observation image of Astrometry and
 Photometry follows.
