@@ -4,6 +4,59 @@ What is new in each version of JustComets, newest first. The same notes are in t
 (**Documentation**, **Release notes**). The files of every version are on the [releases page](../../releases);
 what JustComets does is in [the tour of its features](FEATURES.md).
 
+## 2026.12.3 (beta)
+
+Released on 2026-12-30.
+
+**Headlines**
+
+- **Guiding on several stars at the same time**, in the Observatory Control Center (see One guide star, or several).
+- **The night on your phone**: a page with the state of the night, its frames, the guiding and the focus, wherever you are (see The night on a phone).
+- **A camera rotator and a sky quality meter (SQM)**, in the Observatory Control Center (see The camera rotator and The sky quality meter).
+- **Frame a comet with its tails**: your camera's field over the sky and a simulated comet, and its center in the plan (see Framing).
+- **A page about any comet or asteroid**, with its orbit in motion (see Object pages).
+- **The Moon, month by month**, and the dark hours of every night of a year (see The Moon).
+- **The planets**: their night, the events of Jupiter's moons, and planets in your plan (see The planets).
+- **Subnetworks and custom nodes**: several nodes of Image Processing as one, with the settings you choose on the outside, saved under a name for every project (see Custom nodes).
+
+**New**
+
+- **Observatory Control Center**: the guider can follow several stars at once, with **Stars** in the Guiding options: part of what the air does to each star averages out, with three or more a star that jumps does not move the mount, and guiding goes on while one star is left. Off at first, and not yet tried under a real sky (see One guide star, or several).
+- **Observatory Control Center**: a page for your phone shows the night while it runs - the block and the exposure under way, how high the targets are, the saved frames in full size, the guiding, the curves of the autofocus runs and what happened. It only shows: nothing can be changed or stopped from it. It reaches the phone through Tailscale, a private network between your own devices, and nothing is sent to a website. Off at first (see the tutorial).
+- **Observatory Control Center**: a dither can go along right ascension only, with **RA only** beside its size in the Guiding options, for a mount with much play in its declination gear. At first it goes in any direction, as before (see Dithering).
+- **Observatory Control Center**: a rotator turns the camera to an angle on the sky, by hand or for each target of a night plan, and its angles are in the header of every saved frame. Tried with INDI's simulator only (see The camera rotator).
+- **Observatory Control Center**: the reading of a Unihedron SQM, on the network or on USB, is shown under the images and on the phone page, written into every saved frame, and drawn in **Night statistics**. Tried with INDI's simulator only (see The sky quality meter).
+- **Observatory Control Center**: **Live Stacking** keeps up with short frames: only the first is plate solved, and the others are laid on it by their stars. **Leave out poor frames** has three levels, against wind, guiding errors and clouds, and **Weight frames by quality** lets the sharper and cleaner frames count for more. Not yet tried under a real sky (see Poor frames).
+- **Observation Planner**: **Framing** shows the field of your camera over the stars or an image of the sky, with the coma and tails of an average comet - a guide, not a prediction. Move and turn the field: its center follows the comet or stays in place, and goes into the plan, every export and the night plan. The pictures of **Conjunctions** can show the same tails (see Framing).
+- **Observation Planner**: **Object page...**, in the right-click menus of the target table and of **Find targets**, shows what JPL knows of a comet or an asteroid, the introduction of its Wikipedia article and its orbit, which you turn and move in time (see Object pages).
+- **Observation Planner**: the tab **Moon** has the Moon of each night of a month, the dark hours of 12 months, and **Plan this night** (see The Moon).
+- **Observation Planner**: the tab **Planets** has the altitudes of all the planets through the night, the events of Jupiter's moons for up to 30 days, the Great Red Spot, Saturn's rings and the next oppositions; **Add to the plan** makes a planet a target (see The planets).
+- **Tutorials**: a comet from its page to a framed target, and the Moon and the planets.
+- **Image Processing**: **Shift+C** puts the selected nodes into a subnetwork, one node with inputs and outputs of its own, and the picture stays the same. Go inside with a double click and out with **U**; bypass, freeze, copy and mask it as one node, and put subnetworks inside each other. **Show on the subnetwork**, in the right-click menu of a setting inside, puts it on the outside; **Design** arranges these settings, and one can move several inside through small formulas. Earlier versions of JustComets cannot open a project with a subnetwork (see Subnetworks).
+- **Image Processing**: save a subnetwork as a **custom node** and it is in the list of the nodes, for every project. Three come with the program: **Calibration**, **Deep-sky stack** and **Comet stack**. Their contents are locked until you allow editing; a copy with a later revision to be had shows an arrow, and **Update** brings it there. Export one to share it (see Custom nodes).
+
+**Changed**
+
+- **Observatory Control Center**: **Live Stacking** now leaves out more frames, also with the profiles you have: those whose stars are 1.3 times as wide or as drawn out as before, or 30% fainter; before, only those with stars twice as wide. It also weights the frames by their quality. For stacks as before choose **Only very poor** and switch **Weight frames by quality** off.
+- **Observatory Control Center**: when the guide star takes too long to settle in a night, the frames go on as soon as the guiding is good again; before, the night always waited the whole time of **Try again after** and centered the target again. After a meridian flip they go on too when the error is small enough; before, the block ended (see Guiding that takes too long).
+- **Observatory Control Center**: when `justcomets-autostart stop` or the system tells JustComets to end, on Linux and the Raspberry Pi, it stops the mount first and asks nothing; before, the mount could go on tracking. Stop or park it yourself before you log out or shut the computer down (see When the system ends JustComets).
+- **Observation Planner**: the planets are placed to a few arcseconds in every sky chart, list and overlay of the program; before, Jupiter and Saturn could be some minutes of arc off.
+- **Observation Planner**: earlier versions of JustComets refuse a night plan in which a target has a camera center of its own; they open such a session, without the center.
+- **Image Processing**: two File outputs that would write the same file in one **Render all** write nothing, and the status line names both; before, one file replaced the other without a word. An old project with two such outputs needs another name, another folder or **Add a number** in one of them (see Names that write themselves).
+- **Backup**: earlier versions of JustComets refuse a backup that holds custom nodes, with the settings in it (see Make a backup).
+
+**Fixed**
+
+- **Backup**: a file that could not be read was left out without a word, and restoring that backup then deleted it. The backup now names it and its restore leaves it alone; a restore that cannot first keep a copy of all you have changes nothing (see Make a backup).
+- **Restart now** starts JustComets again when it runs from an AppImage, on Linux.
+- **Observatory Control Center**: a frame for which the computer has no memory left no longer ends the program: that frame is not shown or measured, the reason is said, and the night goes on.
+- **Observatory Control Center**: **Park** or a GOTO pressed just after a mount was connected and trusted again waits for its stop and then starts; before, it was refused.
+- **Observation Planner**: what you type in **Exposure from motion** is no longer replaced while the window is open (see Set the exposures of a night), and a small orbit file no longer waits for the large one of the asteroids.
+- **Observation Planner**: the observing report gave the moonrise 5 to 7 minutes late and the moonset as much early, and sunset, sunrise and twilight up to 2 minutes off (see The observing report).
+- **Observation Planner**: rows of **Find targets** could keep old altitudes and distances to the Moon after you selected an object.
+- **Image Processing**: Comet gas and dust kept the color of the average star after the Gaia services had not answered; **Cook** and **Render** now ask them again (see Gas and dust).
+- **Image Processing**: **Stop** is heard while a node waits for the Gaia stars of another, and no longer counts the files of an earlier render as written.
+
 ## 2026.12.2 (beta)
 
 Released on 2026-12-24.

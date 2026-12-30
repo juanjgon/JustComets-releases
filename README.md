@@ -19,14 +19,14 @@
 <div align="center">
 
 <!-- latest-version -->
-### Download JustComets 2026.12.2 (beta)
+### Download JustComets 2026.12.3 (beta)
 
-**[Download for Windows](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.2/JustComets-2026.12.2-setup-x64.exe)** - Windows 10 and 11, 64-bit, 121 MB<br>
-**[Download for Linux](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.2/JustComets-2026.12.2-x86_64.AppImage)** - 64-bit PC, AppImage, 131 MB<br>
-**[Download for Raspberry Pi](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.2/JustComets-2026.12.2-arm64.deb)** - Raspberry Pi 5, Raspberry Pi OS 64-bit (Debian 13), 95 MB<br>
-**[Download for macOS](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.2/JustComets-2026.12.2-arm64.dmg)** - macOS 14 or later, Apple silicon, 124 MB
+**[Download for Windows](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.3/JustComets-2026.12.3-setup-x64.exe)** - Windows 10 and 11, 64-bit, 134 MB<br>
+**[Download for Linux](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.3/JustComets-2026.12.3-x86_64.AppImage)** - 64-bit PC, AppImage, 146 MB<br>
+**[Download for Raspberry Pi](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.3/JustComets-2026.12.3-arm64.deb)** - Raspberry Pi 5, Raspberry Pi OS 64-bit (Debian 13), 109 MB<br>
+**[Download for macOS](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.3/JustComets-2026.12.3-arm64.dmg)** - macOS 14 or later, Apple silicon, 139 MB
 
-Released on 2026-12-24 &nbsp;&middot;&nbsp; [How to install](#download-and-install) &nbsp;&middot;&nbsp; [What is new](RELEASE-NOTES.md) &nbsp;&middot;&nbsp; [All versions and checksums](../../releases)
+Released on 2026-12-30 &nbsp;&middot;&nbsp; [How to install](#download-and-install) &nbsp;&middot;&nbsp; [What is new](RELEASE-NOTES.md) &nbsp;&middot;&nbsp; [All versions and checksums](../../releases)
 <!-- /latest-version -->
 
 </div>
@@ -246,15 +246,15 @@ the network keeps the recipe, not only the result, and no file you read is ever 
 ## Download and install
 
 <!-- latest-files -->
-The files of the latest version, **2026.12.2 (beta)** - a click on a file downloads it. Every version, with its
+The files of the latest version, **2026.12.3 (beta)** - a click on a file downloads it. Every version, with its
 checksums, is on the [releases page](../../releases).
 
 | System | File | Size |
 | --- | --- | --- |
-| Windows 10 and 11, 64-bit | [`JustComets-2026.12.2-setup-x64.exe`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.2/JustComets-2026.12.2-setup-x64.exe) | 121 MB |
-| Linux, 64-bit PC (glibc 2.28 or newer, such as RHEL / Rocky 8, Debian 10, Ubuntu 20.04 and later) | [`JustComets-2026.12.2-x86_64.AppImage`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.2/JustComets-2026.12.2-x86_64.AppImage) | 131 MB |
-| Raspberry Pi 5, Raspberry Pi OS 64-bit (Debian 13 "trixie" or later) | [`JustComets-2026.12.2-arm64.deb`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.2/JustComets-2026.12.2-arm64.deb) | 95 MB |
-| macOS 14 Sonoma or later, Apple silicon | [`JustComets-2026.12.2-arm64.dmg`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.2/JustComets-2026.12.2-arm64.dmg) | 124 MB |
+| Windows 10 and 11, 64-bit | [`JustComets-2026.12.3-setup-x64.exe`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.3/JustComets-2026.12.3-setup-x64.exe) | 134 MB |
+| Linux, 64-bit PC (glibc 2.28 or newer, such as RHEL / Rocky 8, Debian 10, Ubuntu 20.04 and later) | [`JustComets-2026.12.3-x86_64.AppImage`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.3/JustComets-2026.12.3-x86_64.AppImage) | 146 MB |
+| Raspberry Pi 5, Raspberry Pi OS 64-bit (Debian 13 "trixie" or later) | [`JustComets-2026.12.3-arm64.deb`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.3/JustComets-2026.12.3-arm64.deb) | 109 MB |
+| macOS 14 Sonoma or later, Apple silicon | [`JustComets-2026.12.3-arm64.dmg`](https://github.com/juanjgon/JustComets-releases/releases/download/v2026.12.3/JustComets-2026.12.3-arm64.dmg) | 139 MB |
 <!-- /latest-files -->
 
 `SHA256SUMS.txt` on the releases page has the SHA-256 checksum of every file. Please compare it with your download:

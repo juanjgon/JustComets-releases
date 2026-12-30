@@ -1,5 +1,5 @@
 Licencia freeware de JustComets
-Versión 2026.12.2 (beta), diciembre de 2026
+Versión 2026.12.3 (beta), diciembre de 2026
 
 Copyright (c) 2026 Juanjo Gonzalez. Todos los derechos reservados.
 Contacto: info@cieloprofundo.net
